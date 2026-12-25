@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>MCQ Winner - Student Login</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+
+    background:#0b1f3a;
+    color:#ffffff;
+
+    font-family:Arial,sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+}
+
+.logo-box{
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.logo{
+    width:105px;
+    height:105px;
+
+    object-fit:contain;
+    border-radius:50%;
+
+    user-select:none;
+    -webkit-user-select:none;
+}
+
+.title{
+    margin-top:8px;
+
+    text-align:center;
+
+    color:#d4af37;
+
+    font-size:28px;
+    font-weight:bold;
+}
+
+.subtitle{
+    margin-top:5px;
+
+    text-align:center;
+
+    color:#cfd8e3;
+
+    font-size:14px;
+}
+
+.card{
+    background:#10294b;
+
+    border:1px solid
+        rgba(212,175,55,0.35);
+
+    border-radius:18px;
+
+    padding:24px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,0.35);
+}
+
+.section-title{
+    color:#d4af37;
+
+    text-align:center;
+
+    font-size:21px;
+
+    font-weight:bold;
+
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+
+    margin-top:13px;
+    margin-bottom:6px;
+
+    color:#e7edf5;
+
+    font-size:14px;
+}
+
+input,
+select{
+    width:100%;
+
+    padding:13px 14px;
+
+    border-radius:10px;
+
+    border:1px solid #49627e;
+
+    background:#091a30;
+
+    color:#ffffff;
+
+    font-size:16px;
+
+    outline:none;
+}
+
+input:focus,
+select:focus{
+    border-color:#d4af37;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(212,175,55,0.12);
+}
+
+button{
+    width:100%;
+
+    padding:13px;
+
+    margin-top:18px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#d4af37;
+
+    color:#07182d;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+button:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+.secondary-button{
+    background:transparent;
+
+    color:#d4af37;
+
+    border:1px solid #d4af37;
+}
+
+.register-section{
+    display:none;
+}
+
+.back-button{
+    margin-top:10px;
+
+    background:#243d5c;
+
+    color:#ffffff;
+}
+
+.message{
+    display:none;
+
+    margin-top:16px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    font-size:14px;
+
+    line-height:1.5;
+}
+
+.message.error{
+    display:block;
+
+    background:#4b1820;
+
+    color:#ffd7dc;
+
+    border:1px solid #8e303c;
+}
+
+.message.success{
+    display:block;
+
+    background:#123d2b;
+
+    color:#d8ffe9;
+
+    border:1px solid #2d8a5b;
+}
+
+.info{
+    margin-top:15px;
+
+    text-align:center;
+
+    color:#91a4ba;
+
+    font-size:12px;
+    line-height:1.5;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <!-- =====================================
+         LOGO
+         NO ADMIN 5-TAP FUNCTION
+    ====================================== -->
+
+    <div class="logo-box">
+
+        <img
+            src="Logo.png"
+            class="logo"
+            alt="MCQ Winner Logo"
+        >
+
+        <div class="title">
+            MCQ Winner
+        </div>
+
+        <div class="subtitle">
+            A/L Daily MCQ Learning Platform
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+
+        <!-- =====================================
+             STUDENT LOGIN
+        ====================================== -->
+
+        <div
+            id="loginSection"
+        >
+
+            <div class="section-title">
+                Student Login
+            </div>
+
+
+            <label for="loginPhone">
+                Phone Number
+            </label>
+
+            <input
+                id="loginPhone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                placeholder="07XXXXXXXX"
+            >
+
+
+            <label for="loginPassword">
+                Password
+            </label>
+
+            <input
+                id="loginPassword"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter password"
+            >
+
+
+            <button
+                id="loginBtn"
+            >
+                Student Login
+            </button>
+
+
+            <button
+                id="showRegisterBtn"
+                class="secondary-button"
+            >
+                Create New Account
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             STUDENT REGISTRATION
+        ====================================== -->
+
+        <div
+            id="registerSection"
+            class="register-section"
+        >
+
+            <div class="section-title">
+                Create Student Account
+            </div>
+
+
+            <label for="regName">
+                Name
+            </label>
+
+            <input
+                id="regName"
+                type="text"
+                autocomplete="name"
+                placeholder="Your name"
+            >
+
+
+            <label for="regStream">
+                Stream
+            </label>
+
+            <select id="regStream">
+
+                <option value="">
+                    Select Stream
+                </option>
+
+                <option value="Maths">
+                    Maths
+                </option>
+
+                <option value="Biology">
+                    Biology
+                </option>
+
+            </select>
+
+
+            <label for="regSchool">
+                School
+            </label>
+
+            <input
+                id="regSchool"
+                type="text"
+                placeholder="School"
+            >
+
+
+            <label for="regCity">
+                Nearest City
+            </label>
+
+            <input
+                id="regCity"
+                type="text"
+                placeholder="Nearest City"
+            >
+
+
+            <label for="regYear">
+                A/L Year
+            </label>
+
+            <select id="regYear">
+
+                <option value="">
+                    Select A/L Year
+                </option>
+
+                <option value="2026">
+                    2026
+                </option>
+
+                <option value="2027">
+                    2027
+                </option>
+
+                <option value="2028">
+                    2028
+                </option>
+
+                <option value="2029">
+                    2029
+                </option>
+
+                <option value="2030">
+                    2030
+                </option>
+
+            </select>
+
+
+            <label for="regPhone">
+                Phone Number
+            </label>
+
+            <input
+                id="regPhone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                placeholder="07XXXXXXXX"
+            >
+
+
+            <label for="regPassword">
+                Password
+            </label>
+
+            <input
+                id="regPassword"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Minimum 6 characters"
+            >
+
+
+            <label for="regConfirmPassword">
+                Confirm Password
+            </label>
+
+            <input
+                id="regConfirmPassword"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Enter password again"
+            >
+
+
+            <button
+                id="registerBtn"
+            >
+                Create Account
+            </button>
+
+
+            <button
+                id="backLoginBtn"
+                class="back-button"
+            >
+                Back to Login
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             MESSAGE
+        ====================================== -->
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <div class="info">
+
+            Chemistry + Physics Daily MCQs<br>
+            MCQ Winner
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     FIREBASE
+========================================== -->
+
+<script type="module">
+
+import {
+    initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    setPersistence,
+    browserSessionPersistence
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    Timestamp,
+    serverTimestamp
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* ==========================================
+   FIREBASE CONFIG
+========================================== */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyAMkaGYmBuoFama5MW5AhoX9q6cly_-nbg",
+
+    authDomain:
+        "mcq-winner.firebaseapp.com",
+
+    projectId:
+        "mcq-winner",
+
+    storageBucket:
+        "mcq-winner.firebasestorage.app",
+
+    messagingSenderId:
+        "1022060912943",
+
+    appId:
+        "1:1022060912943:web:f6e58414867e32f685c1da",
+
+    measurementId:
+        "G-MBH3NZ728H"
+
+};
+
+
+/* ==========================================
+   INITIALIZE
+========================================== */
+
+const app =
+    initializeApp(firebaseConfig);
+
+const auth =
+    getAuth(app);
+
+const db =
+    getFirestore(app);
+
+
+/* ==========================================
+   SESSION
+========================================== */
+
+try{
+
+    await setPersistence(
+        auth,
+        browserSessionPersistence
+    );
+
+}catch(error){
+
+    console.error(
+        "Persistence error:",
+        error
+    );
+
+}
+
+
+/* ==========================================
+   ELEMENTS
+========================================== */
+
+const loginSection =
+    document.getElementById(
+        "loginSection"
+    );
+
+const registerSection =
+    document.getElementById(
+        "registerSection"
+    );
+
+const loginPhone =
+    document.getElementById(
+        "loginPhone"
+    );
+
+const loginPassword =
+    document.getElementById(
+        "loginPassword"
+    );
+
+const loginBtn =
+    document.getElementById(
+        "loginBtn"
+    );
+
+const showRegisterBtn =
+    document.getElementById(
+        "showRegisterBtn"
+    );
+
+const backLoginBtn =
+    document.getElementById(
+        "backLoginBtn"
+    );
+
+const registerBtn =
+    document.getElementById(
+        "registerBtn"
+    );
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+/* ==========================================
+   REGISTER ELEMENTS
+========================================== */
+
+const regName =
+    document.getElementById(
+        "regName"
+    );
+
+const regStream =
+    document.getElementById(
+        "regStream"
+    );
+
+const regSchool =
+    document.getElementById(
+        "regSchool"
+    );
+
+const regCity =
+    document.getElementById(
+        "regCity"
+    );
+
+const regYear =
+    document.getElementById(
+        "regYear"
+    );
+
+const regPhone =
+    document.getElementById(
+        "regPhone"
+    );
+
+const regPassword =
+    document.getElementById(
+        "regPassword"
+    );
+
+const regConfirmPassword =
+    document.getElementById(
+        "regConfirmPassword"
+    );
+
+
+/* ==========================================
+   MESSAGE
+========================================== */
+
+function showMessage(
+    text,
+    type = "error"
+){
+
+    message.textContent =
+        text;
+
+    message.className =
+        "message " + type;
+
+}
+
+function hideMessage(){
+
+    message.textContent =
+        "";
+
+    message.className =
+        "message";
+
+}
+
+
+/* ==========================================
+   PHONE NORMALIZATION
+========================================== */
+
+function normalizePhone(
+    value
+){
+
+    let phone =
+        String(value || "")
+        .trim()
+        .replace(/\s+/g,"");
+
+
+    if(
+        phone.startsWith("+94")
+    ){
+
+        phone =
+            "0" +
+            phone.substring(3);
+
+    }
+    else if(
+        phone.startsWith("94")
+    ){
+
+        phone =
+            "0" +
+            phone.substring(2);
+
+    }
+
+
+    return phone;
+
+}
+
+
+/* ==========================================
+   PHONE → FIREBASE EMAIL
+========================================== */
+
+function phoneToEmail(
+    phone
+){
+
+    return (
+        phone +
+        "@mcqwinner.local"
+    );
+
+}
+
+
+/* ==========================================
+   SHOW REGISTER
+========================================== */
+
+showRegisterBtn.addEventListener(
+    "click",
+    function(){
+
+        hideMessage();
+
+        loginSection.style.display =
+            "none";
+
+        registerSection.style.display =
+            "block";
+
+    }
+);
+
+
+/* ==========================================
+   BACK TO LOGIN
+========================================== */
+
+backLoginBtn.addEventListener(
+    "click",
+    function(){
+
+        hideMessage();
+
+        registerSection.style.display =
+            "none";
+
+        loginSection.style.display =
+            "block";
+
+    }
+);
+
+
+/* ==========================================
+   STUDENT LOGIN
+========================================== */
+
+loginBtn.addEventListener(
+    "click",
+    async function(){
+
+        hideMessage();
+
+        const phone =
+            normalizePhone(
+                loginPhone.value
+            );
+
+        const password =
+            loginPassword.value;
+
+
+        /* -----------------------------
+           VALIDATION
+        ----------------------------- */
+
+        if(
+            !/^0\d{9}$/.test(phone)
+        ){
+
+            showMessage(
+                "කරුණාකර නිවැරදි Sri Lankan phone number එකක් ඇතුළත් කරන්න."
+            );
+
+            return;
+
+        }
+
+
+        if(!password){
+
+            showMessage(
+                "Password එක ඇතුළත් කරන්න."
+            );
+
+            return;
+
+        }
+
+
+        loginBtn.disabled =
+            true;
+
+        loginBtn.textContent =
+            "Logging in...";
+
+
+        try{
+
+            const email =
+                phoneToEmail(
+                    phone
+                );
+
+
+            const credential =
+                await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+
+            const user =
+                credential.user;
+
+
+            /* -----------------------------
+               USER PROFILE
+            ----------------------------- */
+
+            const userRef =
+                doc(
+                    db,
+                    "users",
+                    user.uid
+                );
+
+
+            const userSnap =
+                await getDoc(
+                    userRef
+                );
+
+
+            if(
+                !userSnap.exists()
+            ){
+
+                showMessage(
+                    "User profile එක හමු වුණේ නැහැ."
+                );
+
+                return;
+
+            }
+
+
+            const data =
+                userSnap.data();
+
+
+            /* -----------------------------
+               ADMIN BLOCK
+            ----------------------------- */
+
+            if(
+                data.role ===
+                "admin"
+            ){
+
+                showMessage(
+                    "Admin account එක මෙහි login කළ නොහැක."
+                );
+
+                return;
+
+            }
+
+
+            /* -----------------------------
+               STUDENT SESSION
+            ----------------------------- */
+
+            localStorage.setItem(
+                "mcqLoginSession",
+                "student"
+            );
+
+
+            sessionStorage.setItem(
+                "mcqLoginSession",
+                "student"
+            );
+
+
+            localStorage.setItem(
+                "mcqWinnerAccountUid",
+                user.uid
+            );
+
+
+            showMessage(
+                "✅ Login සාර්ථකයි.",
+                "success"
+            );
+
+
+            /* -----------------------------
+               HOME
+            ----------------------------- */
+
+            setTimeout(
+                function(){
+
+                    window.location.replace(
+                        "index.html"
+                    );
+
+                },
+                500
+            );
+
+
+        }
+        catch(error){
+
+            console.error(
+                "Login error:",
+                error
+            );
+
+
+            let text =
+                "Login failed. Phone number හෝ password එක පරීක්ෂා කරන්න.";
+
+
+            if(
+                error.code ===
+                "auth/invalid-credential"
+            ){
+
+                text =
+                    "Phone number හෝ password එක වැරදියි.";
+
+            }
+            else if(
+                error.code ===
+                "auth/user-not-found"
+            ){
+
+                text =
+                    "මෙම phone number එකට account එකක් නැහැ.";
+
+            }
+            else if(
+                error.code ===
+                "auth/wrong-password"
+            ){
+
+                text =
+                    "Password එක වැරදියි.";
+
+            }
+            else if(
+                error.code ===
+                "auth/too-many-requests"
+            ){
+
+                text =
+                    "බොහෝ login attempts තිබෙනවා. ටික වේලාවකට පසු නැවත උත්සාහ කරන්න.";
+
+            }
+
+
+            showMessage(
+                text
+            );
+
+        }
+        finally{
+
+            loginBtn.disabled =
+                false;
+
+            loginBtn.textContent =
+                "Student Login";
+
+        }
+
+    }
+);
+
+
+/* ==========================================
+   STUDENT REGISTRATION
+========================================== */
+
+registerBtn.addEventListener(
+    "click",
+    async function(){
+
+        hideMessage();
+
+
+        const name =
+            regName.value.trim();
+
+        const stream =
+            regStream.value;
+
+        const school =
+            regSchool.value.trim();
+
+        const city =
+            regCity.value.trim();
+
+        const alYear =
+            regYear.value;
+
+        const phone =
+            normalizePhone(
+                regPhone.value
+            );
+
+        const password =
+            regPassword.value;
+
+        const confirmPassword =
+            regConfirmPassword.value;
+
+
+        /* -----------------------------
+           VALIDATION
+        ----------------------------- */
+
+        if(!name){
+
+            showMessage(
+                "Name එක ඇතුළත් කරන්න."
+            );
+
+            return;
+
+        }
+
+
+        if(!stream){
+
+            showMessage(
+                "Stream එක තෝරන්න."
+            );
+
+            return;
+
+        }
+
+
+        if(!school){
+
+            showMessage(
+                "School එක ඇතුළත් කරන්න."
+            );
+
+            return;
+
+        }
+
+
+        if(!city){
+
+            showMessage(
+                "Nearest City එක ඇතුළත් කරන්න."
+            );
+
+            return;
+
+        }
+
+
+        if(!alYear){
+
+            showMessage(
+                "A/L Year එක තෝරන්න."
+            );
+
+            return;
+
+        }
+
+
+        if(
+            !/^0\d{9}$/.test(phone)
+        ){
+
+            showMessage(
+                "නිවැරදි Sri Lankan phone number එකක් ඇතුළත් කරන්න."
+            );
+
+            return;
+
+        }
+
+
+        if(
+            password.length < 6
+        ){
+
+            showMessage(
+                "Password එක අවම වශයෙන් characters 6ක් විය යුතුයි."
+            );
+
+            return;
+
+        }
+
+
+        if(
+            password !==
+            confirmPassword
+        ){
+
+            showMessage(
+                "Passwords දෙක එක සමාන නැහැ."
+            );
+
+            return;
+
+        }
+
+
+        registerBtn.disabled =
+            true;
+
+        registerBtn.textContent =
+            "Creating Account...";
+
+
+        try{
+
+            const email =
+                phoneToEmail(
+                    phone
+                );
+
+
+            /* -----------------------------
+               CREATE AUTH ACCOUNT
+            ----------------------------- */
+
+            const credential =
+                await createUserWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+
+            const user =
+                credential.user;
+
+
+            /* -----------------------------
+               TRIAL SETTINGS
+               
+               members.html saves:
+               enabled
+               startAt
+               endAt
+
+               New student gets:
+               2 DAYS trial
+
+               Trial is capped at
+               global endAt.
+            ----------------------------- */
+
+            let trialActive =
+                false;
+
+            let trialUntil =
+                null;
+
+            let trialSource =
+                "none";
+
+
+            try{
+
+                const trialRef =
+                    doc(
+                        db,
+                        "settings",
+                        "trial"
+                    );
+
+
+                const trialSnap =
+                    await getDoc(
+                        trialRef
+                    );
+
+
+                if(
+                    trialSnap.exists()
+                ){
+
+                    const trialData =
+                        trialSnap.data();
+
+
+                    const now =
+                        new Date();
+
+
+                    /* -----------------------------
+                       ADMIN ENABLED?
+                    ----------------------------- */
+
+                    const enabled =
+                        trialData.enabled === true;
+
+
+                    /* -----------------------------
+                       START / END
+                    ----------------------------- */
+
+                    let startAt =
+                        null;
+
+                    let endAt =
+                        null;
+
+
+                    if(
+                        trialData.startAt &&
+                        typeof trialData.startAt.toDate ===
+                        "function"
+                    ){
+
+                        startAt =
+                            trialData.startAt.toDate();
+
+                    }
+
+
+                    if(
+                        trialData.endAt &&
+                        typeof trialData.endAt.toDate ===
+                        "function"
+                    ){
+
+                        endAt =
+                            trialData.endAt.toDate();
+
+                    }
+
+
+                    /* -----------------------------
+                       CHECK GLOBAL TRIAL WINDOW
+                    ----------------------------- */
+
+                    const startOk =
+                        !startAt ||
+                        now >= startAt;
+
+
+                    const endOk =
+                        !endAt ||
+                        now <= endAt;
+
+
+                    if(
+                        enabled &&
+                        startOk &&
+                        endOk
+                    ){
+
+                        trialActive =
+                            true;
+
+                        trialSource =
+                            "global";
+
+
+                        /* -----------------------------
+                           FIXED 2-DAY TRIAL
+                        ----------------------------- */
+
+                        const twoDaysLater =
+                            new Date(
+                                now.getTime() +
+                                (
+                                    2 *
+                                    24 *
+                                    60 *
+                                    60 *
+                                    1000
+                                )
+                            );
+
+
+                        /* -----------------------------
+                           NEVER GO BEYOND GLOBAL END
+                        ----------------------------- */
+
+                        let finalUntil =
+                            twoDaysLater;
+
+
+                        if(
+                            endAt &&
+                            endAt < finalUntil
+                        ){
+
+                            finalUntil =
+                                endAt;
+
+                        }
+
+
+                        trialUntil =
+                            Timestamp.fromDate(
+                                finalUntil
+                            );
+
+                    }
+
+                }
+
+            }
+            catch(
+                trialError
+            ){
+
+                console.error(
+                    "Trial settings error:",
+                    trialError
+                );
+
+            }
+
+
+            /* -----------------------------
+               USER DOCUMENT
+            ----------------------------- */
+
+            await setDoc(
+                doc(
+                    db,
+                    "users",
+                    user.uid
+                ),
+                {
+
+                    uid:
+                        user.uid,
+
+                    name:
+                        name,
+
+                    stream:
+                        stream,
+
+                    school:
+                        school,
+
+                    nearestCity:
+                        city,
+
+                    alYear:
+                        alYear,
+
+                    phoneNumber:
+                        phone,
+
+                    role:
+                        "student",
+
+                    subscriptionActive:
+                        false,
+
+                    subscriptionUntil:
+                        null,
+
+                    subscriptionPrice:
+                        100,
+
+                    subscriptionPeriod:
+                        "weekly",
+
+                    trialActive:
+                        trialActive,
+
+                    trialUntil:
+                        trialUntil,
+
+                    trialSource:
+                        trialSource,
+
+                    createdAt:
+                        serverTimestamp(),
+
+                    updatedAt:
+                        serverTimestamp()
+
+                }
+            );
+
+
+            /* -----------------------------
+               SESSION
+            ----------------------------- */
+
+            localStorage.setItem(
+                "mcqLoginSession",
+                "student"
+            );
+
+
+            sessionStorage.setItem(
+                "mcqLoginSession",
+                "student"
+            );
+
+
+            localStorage.setItem(
+                "mcqWinnerAccountUid",
+                user.uid
+            );
+
+
+            showMessage(
+                "✅ Account එක සාර්ථකව සාදන ලදී.",
+                "success"
+            );
+
+
+            /* -----------------------------
+               HOME
+            ----------------------------- */
+
+            setTimeout(
+                function(){
+
+                    window.location.replace(
+                        "index.html"
+                    );
+
+                },
+                1000
+            );
+
+
+        }
+        catch(error){
+
+            console.error(
+                "Registration error:",
+                error
+            );
+
+
+            let text =
+                "Account එක සාදන්න බැරි වුණා.";
+
+
+            if(
+                error.code ===
+                "auth/email-already-in-use"
+            ){
+
+                text =
+                    "මෙම phone number එක දැනටමත් account එකකට භාවිතා කරලා තියෙනවා.";
+
+            }
+            else if(
+                error.code ===
+                "auth/weak-password"
+            ){
+
+                text =
+                    "Password එක තවත් ශක්තිමත් කරන්න.";
+
+            }
+
+
+            showMessage(
+                text
+            );
+
+        }
+        finally{
+
+            registerBtn.disabled =
+                false;
+
+            registerBtn.textContent =
+                "Create Account";
+
+        }
+
+    }
+);
+
+
+/* ==========================================
+   ENTER KEY
+========================================== */
+
+loginPassword.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key ===
+            "Enter"
+        ){
+
+            loginBtn.click();
+
+        }
+
+    }
+);
+
+
+regConfirmPassword.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key ===
+            "Enter"
+        ){
+
+            registerBtn.click();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
