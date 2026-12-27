@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#071c57">
+<title>MCQ Winner - Rank & Performance</title>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:#10285f;
+    background:
+    radial-gradient(circle at 5% 5%,#d7edff,transparent 35%),
+    radial-gradient(circle at 95% 80%,#fff0d8,transparent 35%),
+    linear-gradient(145deg,#edf6ff,#f7f8ff,#fff8ec);
+}
+
+.header{
+    background:
+    radial-gradient(circle at 10% 10%,#c800ff,transparent 27%),
+    radial-gradient(circle at 90% 15%,#00dfff,transparent 28%),
+    linear-gradient(125deg,#050d42,#0757d9 55%,#061044);
+    color:white;
+    text-align:center;
+    padding:23px 15px 25px;
+    border-radius:0 0 30px 30px;
+    box-shadow:0 8px 24px #00246635;
+    position:relative;
+}
+
+.back{
+    position:absolute;
+    top:17px;
+    left:14px;
+    border:1px solid #ffffff77;
+    background:#ffffff20;
+    color:white;
+    padding:10px 15px;
+    border-radius:25px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.header .symbol{
+    font-size:38px;
+    margin-bottom:5px;
+}
+
+.header h1{
+    margin:0;
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.header p{
+    color:#ffeb45;
+    font-weight:bold;
+    font-size:13px;
+    margin:7px 0 0;
+}
+
+.container{
+    max-width:520px;
+    margin:auto;
+    padding:18px 15px 30px;
+}
+
+.section-title{
+    font-size:17px;
+    font-weight:900;
+    margin:5px 3px 12px;
+    color:#17346f;
+}
+
+.rank-button{
+    width:100%;
+    min-height:92px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:13px 15px;
+    margin-bottom:13px;
+    border:2px solid white;
+    border-radius:22px;
+    cursor:pointer;
+    color:white;
+    text-align:left;
+    box-shadow:0 7px 17px #153b7529;
+    transition:.15s;
+}
+
+.rank-button:active{
+    transform:scale(.975);
+}
+
+.chemistry{
+    background:linear-gradient(110deg,#16c65c,#008e49 65%,#056e3d);
+}
+
+.physics{
+    background:linear-gradient(110deg,#a52df0,#7512ce 65%,#4a0c9e);
+}
+
+.performance{
+    background:linear-gradient(110deg,#1768dc,#09368e);
+    border-color:#b9d8ff;
+}
+
+.button-icon{
+    width:60px;
+    height:60px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-size:34px;
+    background:#ffffff25;
+    border:1px solid #ffffff55;
+}
+
+.button-info{
+    flex:1;
+    min-width:0;
+}
+
+.button-info h2{
+    margin:0;
+    font-size:22px;
+    font-weight:900;
+}
+
+.button-info p{
+    margin:6px 0 0;
+    font-size:12px;
+    opacity:.95;
+}
+
+.button-arrow{
+    font-size:34px;
+    font-weight:bold;
+}
+
+.divider{
+    border:none;
+    border-top:1px solid #c9d9ed;
+    margin:23px 0;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    color:#64748b;
+    font-size:11px;
+}
+
+button:disabled{
+    opacity:.6;
+}
+
+@media(max-width:360px){
+    .button-info h2{font-size:19px}
+    .button-icon{width:51px;height:51px;font-size:29px}
+    .container{padding-left:11px;padding-right:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <button class="back" id="backButton">‹ Back</button>
+    <div class="symbol">🏆</div>
+    <h1>RANK & PERFORMANCE</h1>
+    <p>MCQ WINNER • KEEP LEARNING</p>
+</div>
+
+<div class="container">
+
+    <div class="section-title">🏅 DAILY RANK LIST</div>
+
+    <button class="rank-button chemistry" id="chemistryButton">
+        <div class="button-icon">🧪</div>
+        <div class="button-info">
+            <h2>CHEMISTRY</h2>
+            <p>View Chemistry Student Rankings</p>
+        </div>
+        <div class="button-arrow">›</div>
+    </button>
+
+    <button class="rank-button physics" id="physicsButton">
+        <div class="button-icon">⚛️</div>
+        <div class="button-info">
+            <h2>PHYSICS</h2>
+            <p>View Physics Student Rankings</p>
+        </div>
+        <div class="button-arrow">›</div>
+    </button>
+
+    <hr class="divider">
+
+    <div class="section-title">📈 STUDENT PROGRESS</div>
+
+    <button class="rank-button performance" id="performanceButton">
+        <div class="button-icon">📊</div>
+        <div class="button-info">
+            <h2>MY PERFORMANCE</h2>
+            <p>View your Chemistry & Physics progress</p>
+        </div>
+        <div class="button-arrow">›</div>
+    </button>
+
+</div>
+
+<div class="footer">
+    MCQ Winner © 2026 | Keep Learning... Keep Winning ⭐
+</div>
+
+<script>
+
+/* NAVIGATION */
+
+document.getElementById("backButton").onclick=function(){
+    window.location.href="index.html";
+};
+
+document.getElementById("chemistryButton").onclick=function(){
+    window.location.href="rank.html?subject=Chemistry";
+};
+
+document.getElementById("physicsButton").onclick=function(){
+    window.location.href="rank.html?subject=Physics";
+};
+
+document.getElementById("performanceButton").onclick=function(){
+    window.location.href="my-performance.html";
+};
+
+</script>
+
+</body>
+</html>
