@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#071c57">
+<title>MCQ Winner - Rank & Performance</title>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:#10285f;
+    background:
+    radial-gradient(circle at 5% 5%,#d7edff,transparent 35%),
+    radial-gradient(circle at 95% 80%,#fff0d8,transparent 35%),
+    linear-gradient(145deg,#edf6ff,#f7f8ff,#fff8ec);
+}
+
+.header{
+    background:
+    radial-gradient(circle at 10% 10%,#c800ff,transparent 27%),
+    radial-gradient(circle at 90% 15%,#00dfff,transparent 28%),
+    linear-gradient(125deg,#050d42,#0757d9 55%,#061044);
+    color:white;
+    text-align:center;
+    padding:23px 15px 25px;
+    border-radius:0 0 30px 30px;
+    box-shadow:0 8px 24px #00246635;
+    position:relative;
+}
+
+.back{
+    position:absolute;
+    top:17px;
+    left:14px;
+    border:1px solid #ffffff77;
+    background:#ffffff20;
+    color:white;
+    padding:10px 15px;
+    border-radius:25px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.header .symbol{
+    font-size:38px;
+    margin-bottom:5px;
+}
+
+.header h1{
+    margin:0;
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.header p{
+    color:#ffeb45;
+    font-weight:bold;
+    font-size:13px;
+    margin:7px 0 0;
+}
+
+.container{
+    max-width:520px;
+    margin:auto;
+    padding:18px 15px 30px;
+}
+
+.section-title{
+    font-size:17px;
+    font-weight:900;
+    margin:5px 3px 12px;
+    color:#17346f;
+}
+
+.rank-button{
+    width:100%;
+    min-height:92px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:13px 15px;
+    margin-bottom:13px;
+    border:2px solid white;
+    border-radius:22px;
+    cursor:pointer;
+    color:white;
+    text-align:left;
+    box-shadow:0 7px 17px #153b7529;
+    transition:.15s;
+}
+
+.rank-button:active{
+    transform:scale(.975);
+}
+
+.chemistry{
+    background:linear-gradient(110deg,#16c65c,#008e49 65%,#056e3d);
+}
+
+.physics{
+    background:linear-gradient(110deg,#a52df0,#7512ce 65%,#4a0c9e);
+}
+
+.performance{
+    background:linear-gradient(110deg,#1768dc,#09368e);
+    border-color:#b9d8ff;
+}
+
+.button-icon{
+    width:60px;
+    height:60px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-size:34px;
+    background:#ffffff25;
+    border:1px solid #ffffff55;
+}
+
+.button-info{
+    flex:1;
+    min-width:0;
+}
+
+.button-info h2{
+    margin:0;
+    font-size:22px;
+    font-weight:900;
+}
+
+.button-info p{
+    margin:6px 0 0;
+    font-size:12px;
+    opacity:.95;
+}
+
+.button-arrow{
+    font-size:34px;
+    font-weight:bold;
+}
+
+.divider{
+    border:none;
+    border-top:1px solid #c9d9ed;
+    margin:23px 0;
+}
+
+.performance-card{
+    background:white;
+    border:1px solid #d9e8fa;
+    border-radius:23px;
+    padding:17px 13px;
+    box-shadow:0 6px 20px #123a7118;
+    margin-top:15px;
+}
+
+.performance-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:13px;
+}
+
+.performance-heading h2{
+    font-size:19px;
+    margin:0;
+    color:#103477;
+}
+
+.live-label{
+    background:#e5f9ed;
+    color:#138449;
+    font-size:10px;
+    font-weight:bold;
+    padding:6px 9px;
+    border-radius:20px;
+}
+
+.student-name{
+    font-size:13px;
+    color:#64748b;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:17px;
+    margin:10px 0 13px;
+    justify-content:center;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.legend-dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+}
+
+.blue{background:#2685f5}
+.green{background:#16a36a}
+
+.chart-area{
+    width:100%;
+    position:relative;
+    min-height:210px;
+}
+
+#performanceChart{
+    display:block;
+    width:100%;
+    height:220px;
+}
+
+.chart-label{
+    font-size:10px;
+    color:#64748b;
+    text-align:center;
+    margin-top:7px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-top:18px;
+}
+
+.stat{
+    background:#f2f7ff;
+    border:1px solid #e0eafa;
+    padding:12px 9px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.stat h3{
+    font-size:11px;
+    color:#64748b;
+    margin:0 0 7px;
+}
+
+.stat strong{
+    font-size:21px;
+    color:#1749a0;
+}
+
+.stat small{
+    display:block;
+    color:#64748b;
+    font-size:10px;
+    margin-top:4px;
+}
+
+.message{
+    text-align:center;
+    padding:20px 12px;
+    color:#64748b;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.loading{
+    color:#1555b5;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    color:#64748b;
+    font-size:11px;
+}
+
+button:disabled{
+    opacity:.6;
+}
+
+@media(max-width:360px){
+    .button-info h2{font-size:19px}
+    .button-icon{width:51px;height:51px;font-size:29px}
+    .container{padding-left:11px;padding-right:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <button class="back" id="backButton">‹ Back</button>
+    <div class="symbol">🏆</div>
+    <h1>RANK & PERFORMANCE</h1>
+    <p>MCQ WINNER • KEEP LEARNING</p>
+</div>
+
+<div class="container">
+
+    <div class="section-title">🏅 DAILY RANK LIST</div>
+
+    <button class="rank-button chemistry" id="chemistryButton">
+        <div class="button-icon">🧪</div>
+        <div class="button-info">
+            <h2>CHEMISTRY</h2>
+            <p>View Chemistry Student Rankings</p>
+        </div>
+        <div class="button-arrow">›</div>
+    </button>
+
+    <button class="rank-button physics" id="physicsButton">
+        <div class="button-icon">⚛️</div>
+        <div class="button-info">
+            <h2>PHYSICS</h2>
+            <p>View Physics Student Rankings</p>
+        </div>
+        <div class="button-arrow">›</div>
+    </button>
+
+    <hr class="divider">
+
+    <div class="section-title">📈 STUDENT PROGRESS</div>
+
+    <button class="rank-button performance" id="performanceButton">
+        <div class="button-icon">📊</div>
+        <div class="button-info">
+            <h2>MY PERFORMANCE</h2>
+            <p>View your Chemistry & Physics progress</p>
+        </div>
+        <div class="button-arrow">›</div>
+    </button>
+
+    <div class="performance-card" id="performanceCard">
+
+        <div class="performance-heading">
+            <h2>📈 My Performance</h2>
+            <span class="live-label">MY RESULTS</span>
+        </div>
+
+        <div class="student-name" id="studentName">
+            Student Progress
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-dot blue"></span>
+                Chemistry
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot green"></span>
+                Physics
+            </div>
+        </div>
+
+        <div id="chartMessage" class="message loading">
+            ⏳ Loading your results...
+        </div>
+
+        <div class="chart-area">
+            <canvas id="performanceChart" style="display:none"></canvas>
+        </div>
+
+        <div class="chart-label">
+            Date →
+            <br>
+            ලකුණු ප්‍රතිශතය (%)
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>CHEMISTRY AVERAGE</h3>
+                <strong id="chemAverage">--</strong>
+                <small>Percentage</small>
+            </div>
+
+            <div class="stat">
+                <h3>PHYSICS AVERAGE</h3>
+                <strong id="physicsAverage">--</strong>
+                <small>Percentage</small>
+            </div>
+
+            <div class="stat">
+                <h3>TOTAL MCQ RESULTS</h3>
+                <strong id="totalResults">--</strong>
+                <small>Submitted results</small>
+            </div>
+
+            <div class="stat">
+                <h3>BEST PERFORMANCE</h3>
+                <strong id="bestScore">--</strong>
+                <small>Percentage</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    MCQ Winner © 2026 | Keep Learning... Keep Winning ⭐
+</div>
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    query,
+    where,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* SAME FIREBASE CONFIG */
+
+const firebaseConfig={
+
+    apiKey:"AIzaSyAMkaGYmBuoFama5MW5AhoX9q6cly_-nbg",
+    authDomain:"mcq-winner.firebaseapp.com",
+    projectId:"mcq-winner",
+    storageBucket:"mcq-winner.firebasestorage.app",
+    messagingSenderId:"1022060912943",
+    appId:"1:1022060912943:web:f6e58414867e32f685c1da",
+    measurementId:"G-MBH3NZ728H"
+
+};
+
+const app=initializeApp(firebaseConfig);
+
+const auth=getAuth(app);
+
+const db=getFirestore(app);
+
+const LOGIN_URL="./login.html";
+
+let allResults=[];
+
+let chartVisible=true;
+
+let resizeTimer=null;
+
+
+/* NAVIGATION */
+
+document.getElementById("backButton").onclick=function(){
+    window.location.href="index.html";
+};
+
+document.getElementById("chemistryButton").onclick=function(){
+    window.location.href="rank.html?subject=Chemistry";
+};
+
+document.getElementById("physicsButton").onclick=function(){
+    window.location.href="rank.html?subject=Physics";
+};
+
+document.getElementById("performanceButton").onclick=function(){
+
+    document.getElementById("performanceCard").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+};
+
+
+/* ELEMENTS */
+
+const chart=document.getElementById("performanceChart");
+
+const ctx=chart.getContext("2d");
+
+const chartMessage=document.getElementById("chartMessage");
+
+
+/* FORMAT DATE */
+
+function normalizeDate(value){
+
+    if(!value)return "";
+
+    if(typeof value==="string"){
+        return value.slice(0,10);
+    }
+
+    if(value.toDate){
+        const d=value.toDate();
+
+        return [
+            d.getFullYear(),
+            String(d.getMonth()+1).padStart(2,"0"),
+            String(d.getDate()).padStart(2,"0")
+        ].join("-");
+    }
+
+    if(value.seconds){
+        const d=new Date(value.seconds*1000);
+
+        return [
+            d.getFullYear(),
+            String(d.getMonth()+1).padStart(2,"0"),
+            String(d.getDate()).padStart(2,"0")
+        ].join("-");
+    }
+
+    return "";
+}
+
+
+/* RESULT PERCENTAGE */
+
+function getPercentage(result){
+
+    const percentage=Number(result.percentage);
+
+    if(
+        result.percentage!==undefined &&
+        result.percentage!==null &&
+        Number.isFinite(percentage)
+    ){
+        return Math.max(0,Math.min(100,percentage));
+    }
+
+    const score=Number(result.score);
+
+    const total=Number(result.total);
+
+    if(
+        Number.isFinite(score) &&
+        Number.isFinite(total) &&
+        total>0
+    ){
+        return Math.max(0,Math.min(100,(score/total)*100));
+    }
+
+    return null;
+}
+
+
+/* LOAD AUTHENTICATED STUDENT RESULTS */
+
+async function loadStudentResults(user){
+
+    try{
+
+        chartMessage.style.display="block";
+
+        chartMessage.textContent="⏳ Loading your results...";
+
+        chartMessage.className="message loading";
+
+        const resultsQuery=query(
+            collection(db,"results"),
+            where("uid","==",user.uid)
+        );
+
+        const snapshot=await getDocs(resultsQuery);
+
+        allResults=[];
+
+        snapshot.forEach(function(docSnap){
+
+            const data=docSnap.data();
+
+            if(
+                data.uid!==user.uid ||
+                !["Chemistry","Physics"].includes(data.subject)
+            ){
+                return;
+            }
+
+            const date=normalizeDate(data.date);
+
+            const percentage=getPercentage(data);
+
+            if(!date || percentage===null)return;
+
+            allResults.push({
+
+                id:docSnap.id,
+
+                uid:data.uid,
+
+                subject:data.subject,
+
+                date:date,
+
+                score:Number(data.score),
+
+                total:Number(data.total)||25,
+
+                percentage:percentage
+
+            });
+
+        });
+
+        allResults.sort(function(a,b){
+
+            return a.date.localeCompare(b.date);
+
+        });
+
+        document.getElementById("studentName").textContent=
+            "👤 "+(user.displayName||"My Progress");
+
+        updateStatistics();
+
+        if(allResults.length===0){
+
+            chart.style.display="none";
+
+            chartMessage.style.display="block";
+
+            chartMessage.className="message";
+
+            chartMessage.textContent=
+                "📚 තවමත් Chemistry හෝ Physics MCQ ප්‍රතිඵල නොමැත. "+
+                "පළමු MCQ Challenge එක සම්පූර්ණ කළ පසු ඔබගේ ප්‍රගතිය මෙහි පෙන්වනු ඇත.";
+
+            return;
+
+        }
+
+        chartMessage.style.display="none";
+
+        chart.style.display="block";
+
+        drawChart();
+
+    }
+
+    catch(error){
+
+        console.error("Performance loading error:",error);
+
+        chart.style.display="none";
+
+        chartMessage.style.display="block";
+
+        chartMessage.className="message";
+
+        chartMessage.textContent=
+            "⚠️ ප්‍රතිඵල ලබාගැනීමට නොහැකි විය.\n"+
+            "Internet connection සහ Firestore permissions පරීක්ෂා කරන්න.";
+
+    }
+
+}
+
+
+/* STATISTICS */
+
+function updateStatistics(){
+
+    const chemistry=allResults.filter(
+        r=>r.subject==="Chemistry"
+    );
+
+    const physics=allResults.filter(
+        r=>r.subject==="Physics"
+    );
+
+    function average(items){
+
+        if(!items.length)return null;
+
+        return items.reduce(
+            (sum,r)=>sum+r.percentage,0
+        )/items.length;
+
+    }
+
+    const chemAvg=average(chemistry);
+
+    const physicsAvg=average(physics);
+
+    const best=allResults.length
+        ?Math.max(...allResults.map(r=>r.percentage))
+        :null;
+
+    document.getElementById("chemAverage").textContent=
+        chemAvg===null?"--":chemAvg.toFixed(1)+"%";
+
+    document.getElementById("physicsAverage").textContent=
+        physicsAvg===null?"--":physicsAvg.toFixed(1)+"%";
+
+    document.getElementById("totalResults").textContent=
+        allResults.length;
+
+    document.getElementById("bestScore").textContent=
+        best===null?"--":best.toFixed(1)+"%";
+
+}
+
+
+/* SELECT BEST RESULT PER DAY AND SUBJECT */
+
+function getDailyResults(subject){
+
+    const map=new Map();
+
+    allResults
+        .filter(r=>r.subject===subject)
+        .forEach(function(result){
+
+            const existing=map.get(result.date);
+
+            if(
+                !existing ||
+                result.percentage>existing.percentage
+            ){
+
+                map.set(result.date,result);
+
+            }
+
+        });
+
+    return map;
+
+}
+
+
+/* DRAW BOTH SUBJECTS ON ONE GRAPH */
+
+function drawChart(){
+
+    if(!allResults.length)return;
+
+    const chemistry=getDailyResults("Chemistry");
+
+    const physics=getDailyResults("Physics");
+
+    const dates=[...new Set([
+        ...chemistry.keys(),
+        ...physics.keys()
+    ])].sort();
+
+    if(!dates.length)return;
+
+    const cssWidth=chart.clientWidth||320;
+
+    const cssHeight=220;
+
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+
+    chart.width=cssWidth*dpr;
+
+    chart.height=cssHeight*dpr;
+
+    chart.style.height=cssHeight+"px";
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    ctx.clearRect(0,0,cssWidth,cssHeight);
+
+    const left=34;
+
+    const right=12;
+
+    const top=12;
+
+    const bottom=35;
+
+    const width=cssWidth-left-right;
+
+    const height=cssHeight-top-bottom;
+
+
+    /* GRID */
+
+    ctx.font="10px Arial";
+
+    ctx.textAlign="right";
+
+    ctx.textBaseline="middle";
+
+    for(let value=0;value<=100;value+=20){
+
+        const y=top+height-(value/100)*height;
+
+        ctx.beginPath();
+
+        ctx.strokeStyle="#e5edf8";
+
+        ctx.lineWidth=1;
+
+        ctx.moveTo(left,y);
+
+        ctx.lineTo(cssWidth-right,y);
+
+        ctx.stroke();
+
+        ctx.fillStyle="#64748b";
+
+        ctx.fillText(value+"%",left-7,y);
+
+    }
+
+
+    /* X AXIS */
+
+    ctx.textAlign="center";
+
+    ctx.textBaseline="top";
+
+    const step=dates.length>1
+        ?width/(dates.length-1)
+        :0;
+
+    dates.forEach(function(date,index){
+
+        if(
+            dates.length>9 &&
+            index%Math.ceil(dates.length/7)!==0 &&
+            index!==dates.length-1
+        )return;
+
+        const x=dates.length===1
+            ?left+width/2
+            :left+index*step;
+
+        const label=date.slice(5);
+
+        ctx.fillStyle="#64748b";
+
+        ctx.fillText(label,x,top+height+10);
+
+    });
+
+
+    /* DRAW SUBJECT LINE */
+
+    function drawSubject(map,color){
+
+        const points=[];
+
+        dates.forEach(function(date,index){
+
+            const result=map.get(date);
+
+            if(!result)return;
+
+            const x=dates.length===1
+                ?left+width/2
+                :left+index*step;
+
+            const y=top+height-
+                (result.percentage/100)*height;
+
+            points.push({x,y});
+
+        });
+
+        if(!points.length)return;
+
+        if(points.length>1){
+
+            ctx.beginPath();
+
+            ctx.strokeStyle=color;
+
+            ctx.lineWidth=3;
+
+            ctx.lineCap="round";
+
+            ctx.lineJoin="round";
+
+            points.forEach(function(p,index){
+
+                if(index===0){
+                    ctx.moveTo(p.x,p.y);
+                }else{
+                    ctx.lineTo(p.x,p.y);
+                }
+
+            });
+
+            ctx.stroke();
+
+        }
+
+        points.forEach(function(p){
+
+            ctx.beginPath();
+
+            ctx.arc(p.x,p.y,4,0,Math.PI*2);
+
+            ctx.fillStyle=color;
+
+            ctx.fill();
+
+            ctx.strokeStyle="#ffffff";
+
+            ctx.lineWidth=2;
+
+            ctx.stroke();
+
+        });
+
+    }
+
+
+    /* BLUE = CHEMISTRY */
+
+    drawSubject(chemistry,"#2685f5");
+
+
+    /* GREEN = PHYSICS */
+
+    drawSubject(physics,"#16a36a");
+
+}
+
+
+/* AUTHENTICATION */
+
+if(sessionStorage.getItem("mcqLoginSession")!=="student"){
+
+    window.location.replace(LOGIN_URL);
+
+}else{
+
+    onAuthStateChanged(auth,async function(user){
+
+        if(!user){
+
+            sessionStorage.removeItem("mcqLoginSession");
+
+            window.location.replace(LOGIN_URL);
+
+            return;
+
+        }
+
+        try{
+
+            const userModule=await import(
+                "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js"
+            );
+
+            const userSnap=await userModule.getDoc(
+                userModule.doc(db,"users",user.uid)
+            );
+
+            if(!userSnap.exists() || userSnap.data().role==="admin"){
+
+                window.location.replace(LOGIN_URL);
+
+                return;
+
+            }
+
+            await loadStudentResults(user);
+
+        }
+
+        catch(error){
+
+            console.error("Student verification error:",error);
+
+            chartMessage.textContent=
+                "⚠️ Student Account එක verify කිරීමට නොහැකි විය.";
+
+        }
+
+    });
+
+}
+
+
+/* RESPONSIVE CHART */
+
+window.addEventListener("resize",function(){
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer=setTimeout(function(){
+
+        if(allResults.length && chart.style.display!=="none"){
+
+            drawChart();
+
+        }
+
+    },150);
+
+});
+
+</script>
+
+</body>
+</html>
