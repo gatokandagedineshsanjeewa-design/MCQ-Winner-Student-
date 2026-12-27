@@ -1,0 +1,1314 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b70">
+<title>MCQ Winner - Premium Rank</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(145deg,#eaf1ff,#f5edff,#e8f7ff);
+    color:#172554;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(135deg,#071c57,#1d4ed8,#7138d4);
+    color:white;
+    text-align:center;
+    padding:30px 16px 38px;
+    border-radius:0 0 35px 35px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(37,99,235,.22);
+}
+
+.header:before,.header:after{
+    content:"";
+    position:absolute;
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:50%;
+}
+
+.header:before{
+    width:260px;
+    height:260px;
+    top:-150px;
+    right:-75px;
+}
+
+.header:after{
+    width:190px;
+    height:190px;
+    bottom:-130px;
+    left:-60px;
+}
+
+.logo{font-size:52px;position:relative}
+
+.header h1{
+    margin:8px 0;
+    font-size:29px;
+    position:relative;
+}
+
+.header p{
+    margin:8px 0;
+    opacity:.9;
+    position:relative;
+}
+
+.subject-label{
+    display:inline-block;
+    padding:11px 24px;
+    margin-top:13px;
+    border-radius:30px;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.25);
+    font-weight:bold;
+    position:relative;
+}
+
+/* CONTAINER */
+
+.container{
+    width:94%;
+    max-width:700px;
+    margin:18px auto 25px;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+    width:100%;
+    padding:16px;
+    border:1px solid #dbeafe;
+    border-radius:18px;
+    background:linear-gradient(110deg,#fff,#eef2ff);
+    color:#1d4ed8;
+    font-size:17px;
+    font-weight:bold;
+    box-shadow:0 5px 18px rgba(37,99,235,.10);
+    margin-bottom:18px;
+    cursor:pointer;
+}
+
+.back-btn:active{transform:scale(.98)}
+
+/* DATE INFO */
+
+.day-info{
+    background:white;
+    padding:15px;
+    border-radius:17px;
+    text-align:center;
+    line-height:1.9;
+    margin-bottom:17px;
+    box-shadow:0 5px 16px rgba(30,64,175,.07);
+    color:#475569;
+    font-size:14px;
+}
+
+.day-info strong{color:#2563eb}
+
+/* MAIN BOX */
+
+.subject-box{
+    background:rgba(255,255,255,.96);
+    border:1px solid white;
+    border-radius:25px;
+    padding:15px 12px;
+    box-shadow:0 10px 30px rgba(30,64,175,.10);
+}
+
+/* TOP 20 */
+
+.top-title{
+    background:linear-gradient(120deg,#071c57,#2563eb,#8138d4);
+    color:white;
+    padding:20px 12px;
+    border-radius:18px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 7px 20px rgba(37,99,235,.24);
+}
+
+.top-description{
+    text-align:center;
+    color:#64748b;
+    font-size:13px;
+    margin:15px 0 18px;
+}
+
+/* RANK ROW */
+
+.rank-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 9px;
+    margin:10px 0;
+    border-radius:17px;
+    background:linear-gradient(110deg,#eef4ff,#fff);
+    border:1px solid #dce7ff;
+    box-shadow:0 4px 12px rgba(30,64,175,.06);
+    min-width:0;
+}
+
+.rank-row.first{
+    background:linear-gradient(110deg,#fff0ae,#fffdf3);
+    border:1.5px solid #f2c94c;
+}
+
+.rank-row.second{
+    background:linear-gradient(110deg,#e2e8f0,#fff);
+    border:1.5px solid #aebed1;
+}
+
+.rank-row.third{
+    background:linear-gradient(110deg,#ffe3d1,#fffaf5);
+    border:1.5px solid #f5a66c;
+}
+
+.rank-row.my-row{
+    border:2px solid #2563eb;
+    background:linear-gradient(110deg,#dbeafe,#f5f3ff);
+    box-shadow:0 5px 17px rgba(37,99,235,.17);
+}
+
+.rank-number{
+    width:37px;
+    min-width:37px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    color:#1e40af;
+}
+
+.avatar{
+    width:49px;
+    height:49px;
+    min-width:49px;
+    border-radius:50%;
+    overflow:hidden;
+    background:linear-gradient(135deg,#bfdbfe,#c4b5fd);
+    border:3px solid white;
+    box-shadow:0 3px 10px rgba(0,0,0,.13);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.dummy-avatar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    height:100%;
+}
+
+.rank-name{
+    flex:1;
+    min-width:0;
+}
+
+.rank-name strong{
+    display:block;
+    font-size:14px;
+    color:#172554;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+
+.rank-name small{
+    display:block;
+    font-size:11px;
+    color:#64748b;
+    margin-top:5px;
+}
+
+.rank-score{
+    text-align:right;
+    white-space:nowrap;
+    font-size:14px;
+    font-weight:bold;
+    color:#1d4ed8;
+}
+
+.rank-time{
+    font-size:11px;
+    color:#64748b;
+    margin-top:5px;
+    font-weight:normal;
+}
+
+.me-tag{
+    display:inline-block;
+    background:linear-gradient(90deg,#2563eb,#9333ea);
+    color:white;
+    font-size:10px;
+    padding:4px 9px;
+    border-radius:20px;
+    margin-top:4px;
+}
+
+/* MY RANK */
+
+.my-rank{
+    margin-top:25px;
+    border-radius:23px;
+    padding:18px 13px;
+    background:linear-gradient(145deg,#071c57,#2563eb,#7138d4);
+    color:white;
+    box-shadow:0 9px 25px rgba(37,99,235,.25);
+    position:relative;
+    overflow:hidden;
+}
+
+.my-rank:before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:50%;
+    top:-110px;
+    right:-55px;
+}
+
+.my-title{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin:2px 0 17px;
+    position:relative;
+}
+
+.my-profile{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:13px;
+    margin:12px auto 17px;
+    position:relative;
+}
+
+.my-profile .avatar{
+    width:67px;
+    height:67px;
+    min-width:67px;
+    border:3px solid #fde68a;
+}
+
+.my-profile-name{
+    font-size:16px;
+    font-weight:bold;
+    color:white;
+    overflow-wrap:anywhere;
+}
+
+.my-profile-name small{
+    display:block;
+    font-size:11px;
+    margin-top:6px;
+    color:#dbeafe;
+    font-weight:normal;
+}
+
+.big-rank{
+    width:125px;
+    height:125px;
+    border-radius:50%;
+    margin:15px auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(145deg,#fff4c2,#fbbf24);
+    border:5px solid rgba(255,255,255,.75);
+    color:#713f12;
+    box-shadow:0 6px 20px rgba(0,0,0,.2);
+    position:relative;
+}
+
+.big-rank small{
+    font-size:12px;
+    font-weight:bold;
+}
+
+.big-rank strong{font-size:36px}
+
+.my-details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:17px;
+    position:relative;
+}
+
+.detail-card{
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:14px;
+    text-align:center;
+    padding:13px 5px;
+}
+
+.detail-card span{
+    display:block;
+    font-size:12px;
+    color:#dbeafe;
+    margin-bottom:7px;
+}
+
+.detail-card strong{
+    font-size:19px;
+    color:white;
+}
+
+/* TOP 20 MEMBER NOTICE */
+
+.inside-top20{
+    margin-top:24px;
+    padding:17px 12px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#dcfce7,#d1fae5);
+    border:1px solid #86efac;
+    text-align:center;
+    color:#166534;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.inside-top20 strong{
+    font-size:17px;
+}
+
+/* EMPTY / LOADING */
+
+.loading,.empty{
+    text-align:center;
+    padding:25px 10px;
+    color:#64748b;
+    line-height:1.9;
+}
+
+.empty{
+    background:#f5f8ff;
+    border-radius:15px;
+}
+
+/* MOTIVATION */
+
+.motivation{
+    margin-top:20px;
+    padding:17px 12px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#e0f2fe,#ede9fe,#fce7f3);
+    border:1px solid #d8dafe;
+    text-align:center;
+    line-height:1.9;
+    font-size:14px;
+    color:#334155;
+}
+
+.motivation strong{color:#4f46e5}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    padding:25px 10px;
+    color:#64748b;
+    font-size:13px;
+    line-height:1.8;
+}
+
+@media(max-width:370px){
+    .rank-row{gap:6px;padding:10px 6px}
+    .rank-number{width:28px;min-width:28px;font-size:17px}
+    .avatar{width:42px;height:42px;min-width:42px}
+    .rank-name strong{font-size:12px}
+    .rank-score{font-size:12px}
+    .top-title{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">🏆</div>
+    <h1>MCQ WINNER</h1>
+    <p>Advanced Student Ranking System</p>
+
+    <div class="subject-label" id="subjectLabel">
+        Loading Subject...
+    </div>
+</div>
+
+<div class="container">
+
+    <button class="back-btn"
+        onclick="window.location.href='rank-menu.html'">
+        ← &nbsp; Rank Menu
+    </button>
+
+    <div class="day-info" id="dayInfo">
+        ⏳ Rank List Loading...
+    </div>
+
+    <div class="subject-box">
+
+        <div class="top-title">
+            🏆 TODAY'S TOP 20
+        </div>
+
+        <div class="top-description">
+            🌟 හොඳම ප්‍රතිඵල අනුව සකස් කළ Rank List එක
+        </div>
+
+        <div id="rankingList">
+            <div class="loading">⏳ Loading Rankings...</div>
+        </div>
+
+        <!-- MY RANK AREA -->
+        <div id="myRankArea"></div>
+
+        <div class="motivation">
+            🌟 <strong>KEEP GOING!</strong>
+            <br>
+            අද score එකට වඩා වැදගත් වෙන්නේ
+            හෙට තවත් ඉදිරියට යන එකයි.
+            <br>
+            <strong>Practice → Improve → Rise 🚀</strong>
+        </div>
+
+    </div>
+</div>
+
+<div class="footer">
+    MCQ Winner © 2026
+    <br>
+    එකතුවෙලා ගොඩයමු ❤️
+</div>
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    getDoc,
+    doc,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+// ========================================
+// FIREBASE CONFIG
+// ========================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAMkaGYmBuoFama5MW5AhoX9q6cly_-nbg",
+    authDomain: "mcq-winner.firebaseapp.com",
+    projectId: "mcq-winner",
+    storageBucket: "mcq-winner.firebasestorage.app",
+    messagingSenderId: "1022060912943",
+    appId: "1:1022060912943:web:f6e58414867e32f685c1da",
+    measurementId: "G-MBH3NZ728H"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+// ========================================
+// SELECT SUBJECT
+// ========================================
+
+const params = new URLSearchParams(window.location.search);
+const requestedSubject = params.get("subject");
+
+let selectedSubject = null;
+
+if(requestedSubject){
+
+    const normalized = requestedSubject.toLowerCase();
+
+    if(normalized === "chemistry"){
+        selectedSubject = "Chemistry";
+    }
+
+    if(normalized === "physics"){
+        selectedSubject = "Physics";
+    }
+}
+
+if(!selectedSubject){
+
+    document.getElementById("subjectLabel").textContent =
+        "Subject Not Selected";
+
+}else{
+
+    document.getElementById("subjectLabel").textContent =
+        selectedSubject === "Chemistry"
+        ? "🧪 CHEMISTRY RANK"
+        : "⚡ PHYSICS RANK";
+
+}
+
+let currentUser = null;
+
+
+// ========================================
+// SRI LANKA DATE
+// ========================================
+
+function getSriLankaTime(){
+
+    return new Date(
+        new Date().toLocaleString("en-US",{
+            timeZone:"Asia/Colombo"
+        })
+    );
+
+}
+
+function formatDate(date){
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth()+1).padStart(2,"0");
+    const day = String(date.getDate()).padStart(2,"0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function getRankDate(){
+
+    const now = getSriLankaTime();
+
+    if(now.getHours()<5){
+        now.setDate(now.getDate()-1);
+    }
+
+    return formatDate(now);
+}
+
+
+// ========================================
+// DAY INFORMATION
+// ========================================
+
+function updateDayInfo(){
+
+    const rankDate = getRankDate();
+
+    document.getElementById("dayInfo").innerHTML = `
+        📅 Rank Date:
+        <strong>${escapeHTML(rankDate)}</strong>
+        <br>
+        ⏰ Daily Ranking Time:
+        <strong>5:00 AM – Next Day 5:00 AM</strong>
+    `;
+
+}
+
+
+// ========================================
+// ESCAPE HTML
+// ========================================
+
+function escapeHTML(value){
+
+    const div = document.createElement("div");
+    div.textContent = String(value ?? "");
+    return div.innerHTML;
+
+}
+
+
+// ========================================
+// FORMAT TIME
+// ========================================
+
+function formatTime(value){
+
+    if(value===undefined || value===null || value===""){
+        return "—";
+    }
+
+    const number = Number(value);
+
+    if(!Number.isFinite(number)||number<0){
+        return "—";
+    }
+
+    const total = Math.floor(number);
+    const hours = Math.floor(total/3600);
+    const minutes = Math.floor((total%3600)/60);
+    const seconds = total%60;
+
+    if(hours>0){
+
+        return [
+            hours,
+            minutes,
+            seconds
+        ].map(x=>String(x).padStart(2,"0")).join(":");
+
+    }
+
+    return [
+        minutes,
+        seconds
+    ].map(x=>String(x).padStart(2,"0")).join(":");
+
+}
+
+
+// ========================================
+// VALID TIME
+// ========================================
+
+function hasValidTime(value){
+
+    if(value===undefined || value===null || value===""){
+        return false;
+    }
+
+    const n = Number(value);
+
+    return Number.isFinite(n)&&n>=0;
+
+}
+
+
+// ========================================
+// RESULT COMPARISON
+// ========================================
+
+function compareResults(a,b){
+
+    const scoreA = Number(a.score)||0;
+    const scoreB = Number(b.score)||0;
+
+    if(scoreA!==scoreB){
+        return scoreB-scoreA;
+    }
+
+    const validA = hasValidTime(a.timeTaken);
+    const validB = hasValidTime(b.timeTaken);
+
+    if(validA&&!validB)return -1;
+    if(!validA&&validB)return 1;
+
+    if(validA&&validB){
+        return Number(a.timeTaken)-Number(b.timeTaken);
+    }
+
+    return 0;
+
+}
+
+
+// ========================================
+// REMOVE DUPLICATE STUDENT RESULTS
+// ========================================
+
+function getUniqueResults(results){
+
+    const studentMap = new Map();
+
+    results.forEach(item=>{
+
+        const uid = String(item.uid||"").trim();
+
+        if(!uid)return;
+
+        const previous = studentMap.get(uid);
+
+        if(!previous){
+
+            studentMap.set(uid,item);
+            return;
+
+        }
+
+        if(compareResults(item,previous)<0){
+            studentMap.set(uid,item);
+        }
+
+    });
+
+    return Array.from(studentMap.values()).sort(compareResults);
+
+}
+
+
+// ========================================
+// PROFILE CACHE
+// ========================================
+
+const profileCache = new Map();
+
+async function getStudentProfile(uid,fallbackName){
+
+    if(profileCache.has(uid)){
+        return profileCache.get(uid);
+    }
+
+    let profile = {
+        name:fallbackName||"Student",
+        photo:""
+    };
+
+    try{
+
+        const profileSnap = await getDoc(
+            doc(db,"users",uid)
+        );
+
+        if(profileSnap.exists()){
+
+            const data = profileSnap.data();
+
+            profile.name =
+                data.name||fallbackName||"Student";
+
+            profile.photo =
+                data.profilePhotoUrl||"";
+
+        }
+
+    }catch(error){
+
+        console.warn("Profile loading failed:",uid,error);
+
+    }
+
+    profileCache.set(uid,profile);
+
+    return profile;
+
+}
+
+
+// ========================================
+// SAFE PROFILE PHOTO
+// ========================================
+
+function validPhotoUrl(url){
+
+    if(typeof url!=="string")return "";
+
+    try{
+
+        const parsed = new URL(url);
+
+        if(parsed.protocol!=="https:")return "";
+
+        return parsed.href;
+
+    }catch(error){
+
+        return "";
+
+    }
+
+}
+
+
+function avatarHTML(photo){
+
+    const safePhoto = validPhotoUrl(photo);
+
+    if(!safePhoto){
+
+        return `
+            <div class="avatar">
+                <div class="dummy-avatar">👤</div>
+            </div>
+        `;
+
+    }
+
+    return `
+        <div class="avatar">
+
+            <img
+                src="${escapeHTML(safePhoto)}"
+                alt="Student Profile"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="
+                    this.style.display='none';
+                    this.nextElementSibling.style.display='flex';
+                "
+            >
+
+            <div
+                class="dummy-avatar"
+                style="display:none"
+            >👤</div>
+
+        </div>
+    `;
+
+}
+
+
+// ========================================
+// RANK ICON
+// ========================================
+
+function getRankIcon(index){
+
+    if(index===0)return "🥇";
+    if(index===1)return "🥈";
+    if(index===2)return "🥉";
+
+    return String(index+1);
+
+}
+
+
+// ========================================
+// CREATE RANK ROW
+// ========================================
+
+function createRankRow(item,index,profile){
+
+    const row = document.createElement("div");
+
+    row.className = "rank-row";
+
+    const isMe = item.uid===currentUser.uid;
+
+    if(isMe){
+        row.classList.add("my-row");
+    }
+
+    if(index===0)row.classList.add("first");
+    if(index===1)row.classList.add("second");
+    if(index===2)row.classList.add("third");
+
+    const name = profile.name||item.name||"Student";
+    const score = Number(item.score)||0;
+    const time = formatTime(item.timeTaken);
+
+    row.innerHTML = `
+
+        <div class="rank-number">
+            ${getRankIcon(index)}
+        </div>
+
+        ${avatarHTML(profile.photo)}
+
+        <div class="rank-name">
+
+            <strong>${escapeHTML(name)}</strong>
+
+            <small>Rank #${index+1}</small>
+
+            ${
+                isMe
+                ? '<span class="me-tag">YOU ★</span>'
+                : ''
+            }
+
+        </div>
+
+        <div class="rank-score">
+
+            🏆 ${score}/25
+
+            <div class="rank-time">
+                ⏱️ ${escapeHTML(time)}
+            </div>
+
+        </div>
+
+    `;
+
+    return row;
+
+}
+
+
+// ========================================
+// DISPLAY MY RANK ONLY WHEN OUTSIDE TOP 20
+// ========================================
+
+function showMyRank(result,index,profile){
+
+    const box = document.getElementById("myRankArea");
+
+    const rank = index+1;
+    const name = profile.name||result.name||"Student";
+    const score = Number(result.score)||0;
+    const time = formatTime(result.timeTaken);
+
+    box.innerHTML = `
+
+        <div class="my-rank">
+
+            <div class="my-title">
+                👤 MY RANK
+            </div>
+
+            <div class="my-profile">
+
+                ${avatarHTML(profile.photo)}
+
+                <div class="my-profile-name">
+
+                    ${escapeHTML(name)}
+
+                    <small>MCQ Winner Student</small>
+
+                </div>
+
+            </div>
+
+            <div class="big-rank">
+
+                <small>YOUR RANK</small>
+
+                <strong>#${rank}</strong>
+
+            </div>
+
+            <div class="my-details">
+
+                <div class="detail-card">
+
+                    <span>🏆 YOUR SCORE</span>
+
+                    <strong>${score}/25</strong>
+
+                </div>
+
+                <div class="detail-card">
+
+                    <span>⏱️ YOUR TIME</span>
+
+                    <strong>${escapeHTML(time)}</strong>
+
+                </div>
+
+            </div>
+
+            <div class="outside-notice">
+                💪 තවත් Practice කරලා TOP 20 එකට යමු!
+                <br>
+                ඔබේ Rank එක වැඩි කරගන්න අදම උත්සාහ කරන්න.
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+// ========================================
+// SHOW TOP 20 MEMBER MESSAGE
+// NO DUPLICATE RANK CARD
+// ========================================
+
+function showInsideTop20(){
+
+    const box = document.getElementById("myRankArea");
+
+    box.innerHTML = `
+
+        <div class="inside-top20">
+
+            🏆 <strong>Congratulations!</strong>
+
+            <br>
+
+            🎉 ඔබ අද TOP 20 තුළ සිටිනවා!
+
+            <br>
+
+            ඔබේ නම සහ Rank එක ඉහළ TOP 20 List එකේ
+            Highlight කර පෙන්වා ඇත.
+
+            <br>
+
+            🚀 Keep Going!
+
+        </div>
+
+    `;
+
+}
+
+
+// ========================================
+// SHOW NO RESULT
+// ========================================
+
+function showNoResult(subject,rankDate){
+
+    const box = document.getElementById("myRankArea");
+
+    box.innerHTML = `
+
+        <div class="my-rank">
+
+            <div class="my-title">
+                👤 MY RANK
+            </div>
+
+            <div class="no-result">
+
+                📝 ඔබ තවම ${escapeHTML(subject)}
+                Test එක Submit කරලා නැහැ.
+
+                <br><br>
+
+                අද Test එක සම්පූර්ණ කරලා
+                ඔබේ Rank එක ලබාගන්න! 🚀
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+// ========================================
+// LOAD ONE SUBJECT
+// ========================================
+
+async function loadRanking(subject){
+
+    const listElement = document.getElementById("rankingList");
+    const myRankElement = document.getElementById("myRankArea");
+
+    listElement.innerHTML = `
+        <div class="loading">
+            ⏳ ${escapeHTML(subject)} Loading...
+        </div>
+    `;
+
+    myRankElement.innerHTML = "";
+
+    try{
+
+        const rankDate = getRankDate();
+
+        const q = query(
+            collection(db,"results"),
+            where("subject","==",subject),
+            where("date","==",rankDate)
+        );
+
+        const snapshot = await getDocs(q);
+
+        const rawResults = [];
+
+        snapshot.forEach(docSnap=>{
+
+            rawResults.push({
+                id:docSnap.id,
+                ...docSnap.data()
+            });
+
+        });
+
+
+        // ONE STUDENT = ONE RESULT
+
+        const results = getUniqueResults(rawResults);
+
+
+        // TOP 20 ONLY
+
+        const top20 = results.slice(0,20);
+
+        listElement.innerHTML = "";
+
+        if(top20.length===0){
+
+            listElement.innerHTML = `
+
+                <div class="empty">
+
+                    📝 ${escapeHTML(rankDate)}
+                    දවසේ ${escapeHTML(subject)} Results නැහැ.
+
+                    <br><br>
+
+                    පළමු Student කෙනෙක් Test එක Submit කළ පසු
+                    මෙහි Rank List එක පෙන්වයි.
+
+                </div>
+
+            `;
+
+        }else{
+
+            const profiles = await Promise.all(
+
+                top20.map(item=>
+                    getStudentProfile(item.uid,item.name)
+                )
+
+            );
+
+            top20.forEach((item,index)=>{
+
+                const row = createRankRow(
+                    item,
+                    index,
+                    profiles[index]
+                );
+
+                listElement.appendChild(row);
+
+            });
+
+        }
+
+
+        // FIND CURRENT USER'S TRUE RANK
+
+        const myIndex = results.findIndex(
+            item=>item.uid===currentUser.uid
+        );
+
+
+        if(myIndex===-1){
+
+            showNoResult(subject,rankDate);
+
+        }
+
+        // IF USER IS IN TOP 20:
+        // RANK ALREADY APPEARS IN THE LIST.
+        // DO NOT SHOW IT AGAIN.
+
+        else if(myIndex<20){
+
+            showInsideTop20();
+
+        }
+
+        // IF USER IS OUTSIDE TOP 20:
+        // SHOW THEIR ACTUAL RANK BELOW TOP 20.
+
+        else{
+
+            const myResult = results[myIndex];
+
+            const myProfile = await getStudentProfile(
+                currentUser.uid,
+                myResult.name
+            );
+
+            showMyRank(
+                myResult,
+                myIndex,
+                myProfile
+            );
+
+        }
+
+    }catch(error){
+
+        console.error(subject+" Rank Error:",error);
+
+        listElement.innerHTML = `
+
+            <div class="empty">
+
+                ⚠️ Rank List එක Load කරන්න බැරි වුණා.
+
+                <br><br>
+
+                ${escapeHTML(error.message||"Unknown Error")}
+
+            </div>
+
+        `;
+
+        myRankElement.innerHTML = "";
+
+    }
+
+}
+
+
+// ========================================
+// AUTHENTICATION
+// ========================================
+
+onAuthStateChanged(auth,async function(user){
+
+    if(!user){
+
+        window.location.href="./login.html";
+        return;
+
+    }
+
+    currentUser=user;
+
+    updateDayInfo();
+
+    if(selectedSubject){
+
+        await loadRanking(selectedSubject);
+
+    }else{
+
+        document.getElementById("rankingList").innerHTML = `
+            <div class="empty">
+                ⚠️ Subject එක තෝරාගෙන නැහැ.
+                <br><br>
+                Rank Menu එකෙන් Chemistry හෝ Physics තෝරන්න.
+            </div>
+        `;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
