@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>MCQ Winner</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#071c57">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<style>
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:
+        radial-gradient(circle at 5% 35%,#d5efff 0%,transparent 35%),
+        radial-gradient(circle at 95% 70%,#fff0cf 0%,transparent 35%),
+        linear-gradient(145deg,#eaf6ff,#f6f8ff 55%,#fff8e9);
+    color:#09265f;
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+}
+
+/* PREMIUM HEADER */
+
+.header{
+    position:relative;
+    flex-shrink:0;
+    height:20%;
+    min-height:135px;
+    max-height:175px;
+    padding:10px 12px;
+    text-align:center;
+    color:white;
+    background:
+        radial-gradient(circle at 10% 10%,#c800ff 0%,transparent 27%),
+        radial-gradient(circle at 90% 15%,#00dfff 0%,transparent 28%),
+        radial-gradient(circle at 75% 100%,#ff36a6 0%,transparent 30%),
+        linear-gradient(125deg,#050d42,#0757d9 50%,#061044);
+    border-radius:0 0 30px 30px;
+    box-shadow:0 8px 24px rgba(0,35,110,.28);
+    overflow:hidden;
+}
+
+.header:before{
+    content:"π   √   ∑   Δ   ∞";
+    position:absolute;
+    bottom:8px;
+    left:14px;
+    font-size:17px;
+    color:rgba(255,255,255,.35);
+    letter-spacing:5px;
+}
+
+.header:after{
+    content:"⚛";
+    position:absolute;
+    right:22px;
+    bottom:5px;
+    font-size:38px;
+    color:rgba(255,255,255,.23);
+}
+
+.profile-button{
+    position:absolute;
+    top:12px;
+    left:12px;
+    width:43px;
+    height:43px;
+    border:2px solid white;
+    border-radius:50%;
+    background:white;
+    color:#123c91;
+    font-size:22px;
+    cursor:pointer;
+    z-index:2;
+    box-shadow:0 3px 12px #001d6755;
+    padding:0;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.profile-button img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.login-status{
+    position:absolute;
+    top:13px;
+    right:12px;
+    max-width:125px;
+    background:white;
+    color:#123c91;
+    padding:8px 10px;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:12px;
+    font-weight:bold;
+    overflow:hidden;
+    white-space:nowrap;
+    z-index:2;
+}
+
+.login-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#22c55e;
+    flex-shrink:0;
+}
+
+.logo img{
+    width:61px;
+    height:61px;
+    object-fit:contain;
+    display:block;
+    margin:auto;
+}
+
+.header h1{
+    margin:0;
+    font-size:clamp(25px,7vw,36px);
+    font-weight:900;
+    letter-spacing:1.5px;
+    text-shadow:0 3px 6px #00164f;
+}
+
+.tagline{
+    margin:4px 0 0;
+    color:#ffed35;
+    font-size:16px;
+    font-weight:bold;
+    text-shadow:0 2px 4px #00164f;
+}
+
+.header p{
+    margin:3px 0 0;
+    font-size:11px;
+    color:#dceaff;
+}
+
+/* MAIN HOME PAGE */
+
+.container{
+    width:100%;
+    flex:1;
+    min-height:0;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto repeat(3,minmax(0,1fr)) auto;
+    row-gap:10px;
+    align-items:stretch;
+    padding:12px 18px 10px;
+    overflow:hidden;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement{
+    display:none;
+    width:100%;
+    min-width:0;
+    min-height:78px;
+    max-height:95px;
+    background:linear-gradient(115deg,#e9f7ff,#ffffff 55%,#eaf5ff);
+    border:3px solid #8bd5ff;
+    border-left:6px solid #429cff;
+    padding:9px 48px 9px 13px;
+    border-radius:22px;
+    box-shadow:0 5px 15px #1762b52b;
+    position:relative;
+    cursor:pointer;
+    overflow:hidden;
+    align-items:center;
+}
+
+.announcement:active{
+    transform:scale(.985);
+}
+
+.announcement:before{
+    content:"📣";
+    position:absolute;
+    left:10px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:34px;
+}
+
+.announcement:after{
+    content:"›";
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    width:40px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#1250db;
+    color:white;
+    border-radius:50%;
+    font-size:34px;
+    font-weight:bold;
+}
+
+.announcement-content{
+    width:100%;
+    min-width:0;
+    margin-left:47px;
+}
+
+.announcement h3{
+    display:inline-block;
+    margin:0 0 5px;
+    color:white;
+    background:linear-gradient(90deg,#e52236,#ff7139);
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    box-shadow:0 2px 5px #9d142744;
+}
+
+.announcement-text{
+    font-size:clamp(13px,4vw,17px);
+    line-height:1.4;
+    color:#102e70;
+    font-weight:900;
+    white-space:pre-wrap;
+    overflow:hidden;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+}
+
+/* SUBJECT BUTTONS */
+
+.subject-card{
+    min-width:0;
+    width:100%;
+    min-height:0;
+    margin:0;
+    border:2px solid rgba(255,255,255,.9);
+    border-radius:23px;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:flex-start;
+    gap:16px;
+    box-shadow:
+        0 7px 17px rgba(12,54,125,.18),
+        inset 0 1px 2px rgba(255,255,255,.4);
+    cursor:pointer;
+    transition:transform .15s,filter .15s;
+    overflow:hidden;
+    position:relative;
+    padding:10px 18px;
+}
+
+.subject-card:active{
+    transform:scale(.975);
+    filter:brightness(.95);
+}
+
+.chemistry-card{
+    background:linear-gradient(110deg,#16c65c,#008e49 65%,#056e3d);
+    border-color:#baffd0;
+}
+
+.physics-card{
+    background:linear-gradient(110deg,#a52df0,#7512ce 65%,#4a0c9e);
+    border-color:#e9c5ff;
+}
+
+.rank-card{
+    background:linear-gradient(110deg,#ffbd36,#ff762c 60%,#d92c36);
+    border-color:#ffe5a6;
+}
+
+.icon{
+    width:68px;
+    height:68px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:43px;
+    border-radius:20px;
+    background:rgba(255,255,255,.19);
+    border:1px solid rgba(255,255,255,.3);
+    filter:drop-shadow(0 2px 2px #00184b55);
+}
+
+.subject-info{
+    flex:1;
+    text-align:left;
+    color:white;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:8px;
+}
+
+.subject-info h3{
+    background:transparent;
+    border:none;
+    border-radius:0;
+    margin:0;
+    padding:0;
+    font-size:clamp(27px,7.5vw,36px);
+    font-weight:900;
+    white-space:nowrap;
+    text-shadow:0 3px 5px #00194f;
+    letter-spacing:.2px;
+}
+
+.subject-info p{
+    background:rgba(255,255,255,.98);
+    color:#123c91;
+    display:inline-block;
+    width:max-content;
+    border-radius:25px;
+    padding:7px 17px;
+    margin:0;
+    font-size:15px;
+    font-weight:900;
+    box-shadow:0 3px 7px #00184b33;
+}
+
+.arrow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    color:white;
+    font-size:34px;
+    font-weight:bold;
+}
+
+/* REVIEW BUTTON */
+
+.review-btn{
+    flex-shrink:0;
+    width:58px;
+    min-width:58px;
+    padding:9px 3px;
+    border:1px solid rgba(255,255,255,.85);
+    border-radius:11px;
+    background:#ffffff;
+    color:#123c91;
+    font-size:12px;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 3px 8px rgba(0,0,0,.20);
+    position:relative;
+    z-index:3;
+    line-height:1.2;
+}
+
+.review-btn:active{
+    transform:scale(.94);
+    background:#eaf2ff;
+}
+
+/* DAILY CHALLENGE */
+
+.daily-box{
+    background:radial-gradient(circle at 50% 0%,#1559cf,#07194d 72%);
+    color:white;
+    border:3px solid #ffcf22;
+    padding:10px 9px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 14px rgba(0,30,100,.2);
+    margin:0;
+}
+
+.daily-box h3{
+    margin:0;
+    font-size:clamp(17px,4.7vw,22px);
+    color:#ffdf27;
+    text-shadow:0 2px 3px #00184b;
+}
+
+.daily-box p{
+    margin:5px 0 0;
+    font-size:12px;
+    line-height:1.4;
+    color:white;
+}
+
+/* FOOTER */
+
+.footer{
+    flex-shrink:0;
+    height:5%;
+    min-height:25px;
+    background:linear-gradient(90deg,#071044,#092b82,#071044);
+    border-top:2px solid #ffd323;
+    color:#ffdf38;
+    text-align:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    font-weight:bold;
+}
+
+/* PROFILE OVERLAY */
+
+.profile-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    padding:18px;
+}
+
+.profile-overlay.show{
+    display:flex;
+}
+
+.profile-box{
+    width:100%;
+    max-width:420px;
+    max-height:calc(100dvh - 35px);
+    overflow-y:auto;
+    background:white;
+    border-radius:24px;
+    padding:24px;
+    box-shadow:0 12px 40px rgba(0,0,0,.30);
+}
+
+.profile-header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.profile-icon{
+    width:76px;
+    height:76px;
+    margin:0 auto 10px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#dff3ff,#e9ddff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    overflow:hidden;
+    border:3px solid #dbeafe;
+}
+
+.profile-icon img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:none;
+}
+
+.profile-photo-change{
+    display:block;
+    width:max-content;
+    margin:0 auto 12px;
+    padding:9px 17px;
+    background:#eaf2ff;
+    color:#1450b8;
+    border:1px solid #bfdbfe;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.profile-photo-change:active{
+    transform:scale(.97);
+}
+
+.profile-photo-delete{
+    display:block;
+    width:max-content;
+    margin:0 auto 12px;
+    padding:8px 15px;
+    background:#fff1f2;
+    color:#be123c;
+    border:1px solid #fecdd3;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.profile-photo-delete:active{
+    transform:scale(.97);
+}
+
+.profile-photo-limit{
+    text-align:center;
+    color:#64748b;
+    font-size:11px;
+    margin:-5px 0 14px;
+}
+
+.profile-header h2{
+    margin:0;
+    color:#123c91;
+}
+
+.profile-header p{
+    margin:6px 0 0;
+    color:#64748b;
+    font-size:14px;
+}
+
+.profile-field{
+    margin-bottom:13px;
+}
+
+.profile-field label{
+    display:block;
+    margin-bottom:5px;
+    font-size:13px;
+    font-weight:bold;
+    color:#475569;
+}
+
+.profile-field input,
+.profile-field select{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+    background:#f8fafc;
+}
+
+.profile-field input:focus,
+.profile-field select:focus{
+    border-color:#2563eb;
+    background:white;
+}
+
+.profile-actions{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+}
+
+.profile-actions button{
+    flex:1;
+    padding:13px;
+    border:none;
+    border-radius:11px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.edit-profile-btn{background:#2563eb;color:white}
+.save-profile-btn{background:#16a34a;color:white}
+.close-profile-btn{background:#e2e8f0;color:#334155}
+
+.logout-btn{
+    width:100%;
+    margin-top:12px;
+    padding:13px;
+    border:none;
+    border-radius:11px;
+    background:#dc2626;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.profile-message{
+    margin-top:12px;
+    text-align:center;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* ADMIN POPUP */
+
+.admin-popup-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:20000;
+    padding:20px;
+}
+
+.admin-popup-overlay.show{
+    display:flex;
+}
+
+.admin-popup-box{
+    width:100%;
+    max-width:380px;
+    background:white;
+    border-radius:22px;
+    padding:25px 22px;
+    text-align:center;
+    box-shadow:0 15px 45px rgba(0,0,0,.30);
+    animation:adminPopupIn .18s ease-out;
+}
+
+@keyframes adminPopupIn{
+    from{transform:scale(.90);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.admin-popup-icon{
+    font-size:42px;
+    margin-bottom:8px;
+}
+
+.admin-popup-box h2{
+    margin:0 0 12px;
+    color:#123c91;
+    font-size:23px;
+}
+
+.admin-popup-message{
+    color:#475569;
+    font-size:15px;
+    line-height:1.6;
+    white-space:pre-wrap;
+    margin-bottom:20px;
+}
+
+.admin-popup-actions{
+    display:flex;
+    gap:10px;
+}
+
+.admin-popup-actions button{
+    flex:1;
+    border:none;
+    border-radius:11px;
+    padding:13px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.admin-popup-ok{background:#2563eb;color:white}
+.admin-popup-cancel{background:#e2e8f0;color:#334155}
+.admin-popup-confirm{background:#dc2626;color:white}
+
+/* ANNOUNCEMENT POPUP */
+
+.announcement-popup-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.68);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:15000;
+    padding:20px;
+}
+
+.announcement-popup-overlay.show{
+    display:flex;
+}
+
+.announcement-popup-box{
+    width:100%;
+    max-width:400px;
+    max-height:80vh;
+    overflow-y:auto;
+    background:linear-gradient(145deg,#ffffff,#edf6ff);
+    border-radius:24px;
+    padding:24px 20px;
+    text-align:center;
+    border:3px solid #8bd5ff;
+    box-shadow:0 15px 45px rgba(0,0,0,.3);
+    animation:adminPopupIn .18s ease-out;
+}
+
+.announcement-popup-icon{
+    font-size:48px;
+    margin-bottom:8px;
+}
+
+.announcement-popup-box h2{
+    margin:0 0 15px;
+    color:#123c91;
+    font-size:23px;
+}
+
+.announcement-popup-message{
+    background:white;
+    border:1px solid #d6e9ff;
+    border-radius:15px;
+    padding:17px;
+    color:#102e70;
+    font-size:16px;
+    font-weight:bold;
+    line-height:1.7;
+    white-space:pre-wrap;
+    text-align:left;
+    overflow-wrap:anywhere;
+}
+
+.announcement-popup-close{
+    width:100%;
+    margin-top:18px;
+    border:none;
+    border-radius:13px;
+    padding:14px;
+    background:#1250db;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* SHORT SCREENS */
+
+@media(max-height:700px){
+
+    .header{
+        height:19%;
+        min-height:116px;
+        max-height:140px;
+        padding:7px 10px;
+    }
+
+    .logo img{
+        width:43px;
+        height:43px;
+    }
+
+    .header h1{
+        font-size:25px;
+    }
+
+    .tagline{
+        font-size:13px;
+        margin:2px 0 0;
+    }
+
+    .header p{
+        font-size:10px;
+        margin:2px 0 0;
+    }
+
+    .profile-button{
+        width:38px;
+        height:38px;
+        top:9px;
+    }
+
+    .login-status{
+        top:10px;
+        padding:6px 8px;
+    }
+
+    .container{
+        padding:7px 13px;
+        grid-template-rows:auto repeat(3,minmax(0,1fr)) auto;
+        row-gap:6px;
+    }
+
+    .announcement{
+        min-height:58px;
+        max-height:72px;
+        padding:6px 43px 6px 8px;
+    }
+
+    .announcement:before{
+        font-size:27px;
+        left:7px;
+    }
+
+    .announcement:after{
+        width:32px;
+        height:32px;
+        right:7px;
+        font-size:27px;
+    }
+
+    .announcement-content{
+        margin-left:37px;
+    }
+
+    .announcement h3{
+        font-size:10px;
+        padding:3px 9px;
+        margin-bottom:3px;
+    }
+
+    .announcement-text{
+        font-size:12px;
+    }
+
+    .subject-card{
+        padding:6px 12px;
+        gap:11px;
+        border-radius:19px;
+    }
+
+    .icon{
+        width:49px;
+        height:49px;
+        font-size:31px;
+    }
+
+    .subject-info{
+        gap:5px;
+    }
+
+    .subject-info h3{
+        font-size:clamp(23px,6vw,29px);
+    }
+
+    .subject-info p{
+        font-size:12px;
+        padding:5px 12px;
+    }
+
+    .arrow{
+        width:35px;
+        height:35px;
+        font-size:26px;
+    }
+
+    .review-btn{
+        width:52px;
+        min-width:52px;
+        padding:8px 2px;
+        font-size:11px;
+    }
+
+    .daily-box{
+        padding:6px 7px;
+    }
+
+    .daily-box h3{
+        font-size:15px;
+    }
+
+    .daily-box p{
+        font-size:10px;
+        margin-top:3px;
+    }
+
+    .footer{
+        font-size:9px;
+    }
+}
+
+@media(max-width:340px){
+
+    .container{
+        padding-left:9px;
+        padding-right:9px;
+        row-gap:6px;
+    }
+
+    .subject-card{
+        padding:5px 8px;
+        gap:8px;
+    }
+
+    .icon{
+        width:43px;
+        height:43px;
+        font-size:28px;
+    }
+
+    .subject-info h3{
+        font-size:22px;
+    }
+
+    .subject-info p{
+        font-size:11px;
+        padding:4px 10px;
+    }
+
+    .review-btn{
+        width:48px;
+        min-width:48px;
+        font-size:10px;
+        padding:7px 1px;
+    }
+
+    .arrow{
+        width:30px;
+        height:30px;
+        font-size:23px;
+    }
+
+    .announcement-text{
+        font-size:11px;
+    }
+
+    .daily-box p{
+        font-size:9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <button class="profile-button" id="profileButton" type="button" aria-label="Profile">👤</button>
+
+    <div class="login-status" id="loginStatus">
+        <span class="login-dot" id="loginDot"></span>
+        <span id="loginText">Checking...</span>
+    </div>
+
+    <div class="logo">
+        <img src="Logo.png" alt="MCQ Winner Logo">
+    </div>
+
+    <h1>MCQ WINNER</h1>
+
+    <div class="tagline">එකතුවෙලා ගොඩයමු 💪</div>
+
+    <p>A/L Daily MCQ Challenge</p>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <div class="announcement" id="announcementBox" role="button" tabindex="0" aria-label="View announcement">
+
+        <div class="announcement-content">
+
+            <h3>Announcement</h3>
+
+            <div class="announcement-text" id="announcementText"></div>
+
+        </div>
+
+    </div>
+
+    <!-- CHEMISTRY -->
+
+    <div class="subject-card chemistry-card" onclick="openSubject('Chemistry')">
+
+        <div class="icon chemistry-icon">🧪</div>
+
+        <div class="subject-info">
+            <h3>Chemistry</h3>
+            <p>Start ›</p>
+        </div>
+
+        <button
+            class="review-btn"
+            type="button"
+            onclick="openReview(event,'Chemistry')"
+        >
+            📚<br>Review
+        </button>
+
+        <div class="arrow">›</div>
+
+    </div>
+
+    <!-- PHYSICS -->
+
+    <div class="subject-card physics-card" onclick="openSubject('Physics')">
+
+        <div class="icon physics-icon">⚛️</div>
+
+        <div class="subject-info">
+            <h3>Physics</h3>
+            <p>Start ›</p>
+        </div>
+
+        <button
+            class="review-btn"
+            type="button"
+            onclick="openReview(event,'Physics')"
+        >
+            📚<br>Review
+        </button>
+
+        <div class="arrow">›</div>
+
+    </div>
+
+    <!-- RANK LIST -->
+
+    <div class="subject-card rank-card" onclick="window.location.href='rank-menu.html'">
+
+        <div class="icon rank-icon">🏆</div>
+
+        <div class="subject-info">
+            <h3>Rank List</h3>
+            <p>View ›</p>
+        </div>
+
+        <div class="arrow">›</div>
+
+    </div>
+
+    <div class="daily-box">
+        <h3>🔥 DAILY CHALLENGE</h3>
+        <p>අද Chemistry හෝ Physics MCQ 25ක් කරලා ඔබේ Score එක බලන්න!</p>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+    MCQ Winner © 2026 &nbsp; | &nbsp; Keep Learning... Keep Winning ⭐
+</div>
+
+<!-- PROFILE OVERLAY -->
+
+<div class="profile-overlay" id="profileOverlay">
+
+    <div class="profile-box">
+
+        <div class="profile-header">
+
+            <div class="profile-icon" id="profilePhotoPreview">
+                <span id="profilePhotoPlaceholder">👤</span>
+                <img id="profilePhotoImage" alt="Profile Photo">
+            </div>
+
+            <h2>My Profile</h2>
+            <p>ඔබගේ Account තොරතුරු</p>
+
+        </div>
+
+        <input
+            type="file"
+            id="profilePhotoInput"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+        >
+
+        <button
+            class="profile-photo-change"
+            id="changeProfilePhotoButton"
+            type="button"
+        >
+            📷 Change Profile Photo
+        </button>
+
+        <button
+            class="profile-photo-delete"
+            id="deleteProfilePhotoButton"
+            type="button"
+        >
+            🗑️ Delete Profile Photo
+        </button>
+
+        <div class="profile-photo-limit">
+            උපරිම Photo Size: 1 MB | Upload Target: 800 KB
+        </div>
+
+        <div class="profile-field">
+            <label>Name</label>
+            <input type="text" id="profileName" disabled>
+        </div>
+
+        <div class="profile-field">
+            <label>A/L Stream</label>
+            <select id="profileStream" disabled>
+                <option value="">Select Stream</option>
+                <option value="Maths">Maths</option>
+                <option value="Biology">Biology</option>
+            </select>
+        </div>
+
+        <div class="profile-field">
+            <label>School</label>
+            <input type="text" id="profileSchool" disabled>
+        </div>
+
+        <div class="profile-field">
+            <label>Nearest City</label>
+            <input type="text" id="profileCity" disabled>
+        </div>
+
+        <div class="profile-field">
+            <label>A/L Year</label>
+            <select id="profileYear" disabled>
+                <option value="">Select Year</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+            </select>
+        </div>
+
+        <div class="profile-field">
+            <label>Phone Number</label>
+            <input type="text" id="profilePhone" disabled>
+        </div>
+
+        <div class="profile-message" id="profileMessage"></div>
+
+        <div class="profile-actions">
+
+            <button class="edit-profile-btn" id="editProfileButton" type="button">✏️ Edit</button>
+
+            <button class="save-profile-btn hidden" id="saveProfileButton" type="button">💾 Save</button>
+
+            <button class="close-profile-btn" id="closeProfileButton" type="button">Close</button>
+
+        </div>
+
+        <button class="logout-btn" id="logoutButton" type="button">🚪 Logout</button>
+
+    </div>
+
+</div>
+
+<!-- ADMIN SAYS POPUP -->
+
+<div class="admin-popup-overlay" id="adminPopupOverlay">
+
+    <div class="admin-popup-box">
+
+        <div class="admin-popup-icon">🛡️</div>
+
+        <h2>Admin Says</h2>
+
+        <div class="admin-popup-message" id="adminPopupMessage"></div>
+
+        <div class="admin-popup-actions" id="adminPopupActions"></div>
+
+    </div>
+
+</div>
+
+<!-- ANNOUNCEMENT POPUP -->
+
+<div class="announcement-popup-overlay" id="announcementPopupOverlay">
+
+    <div class="announcement-popup-box">
+
+        <div class="announcement-popup-icon">📢</div>
+
+        <h2>Announcement</h2>
+
+        <div class="announcement-popup-message" id="announcementPopupMessage"></div>
+
+        <button class="announcement-popup-close" id="announcementPopupClose" type="button">
+            OK
+        </button>
+
+    </div>
+
+</div>
+
+<script type="module">
+
+/* FIREBASE */
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* FIREBASE CONFIG - UNCHANGED */
+
+const firebaseConfig={
+
+    apiKey:"AIzaSyAMkaGYmBuoFama5MW5AhoX9q6cly_-nbg",
+    authDomain:"mcq-winner.firebaseapp.com",
+    projectId:"mcq-winner",
+    storageBucket:"mcq-winner.firebasestorage.app",
+    messagingSenderId:"1022060912943",
+    appId:"1:1022060912943:web:f6e58414867e32f685c1da",
+    measurementId:"G-MBH3NZ728H"
+
+};
+
+
+/* INITIALIZE */
+
+const app=initializeApp(firebaseConfig);
+
+const auth=getAuth(app);
+
+const db=getFirestore(app);
+
+const LOGIN_URL="./login.html";
+
+let currentUser=null;
+
+let currentUserData=null;
+
+let authReady=false;
+
+
+/* CLOUDINARY - PROFILE PHOTOS ONLY */
+
+const PROFILE_CLOUD_NAME="rlzclic6";
+
+const PROFILE_UPLOAD_PRESET="mcq_profile";
+
+const PROFILE_FOLDER="mcq_winner_profiles";
+
+const PROFILE_MAX_ORIGINAL_SIZE=1024*1024;
+
+const PROFILE_TARGET_SIZE=800*1024;
+
+
+/* DOM */
+
+const loginText=document.getElementById("loginText");
+
+const loginDot=document.getElementById("loginDot");
+
+const profileButton=document.getElementById("profileButton");
+
+const profileOverlay=document.getElementById("profileOverlay");
+
+const closeProfileButton=document.getElementById("closeProfileButton");
+
+const editProfileButton=document.getElementById("editProfileButton");
+
+const saveProfileButton=document.getElementById("saveProfileButton");
+
+const logoutButton=document.getElementById("logoutButton");
+
+const profilePhotoInput=document.getElementById("profilePhotoInput");
+
+const changeProfilePhotoButton=document.getElementById("changeProfilePhotoButton");
+
+const deleteProfilePhotoButton=document.getElementById("deleteProfilePhotoButton");
+
+const profilePhotoImage=document.getElementById("profilePhotoImage");
+
+const profilePhotoPlaceholder=document.getElementById("profilePhotoPlaceholder");
+
+let photoUploading=false;
+
+
+/* ADMIN SAYS POPUP DOM */
+
+const adminPopupOverlay=document.getElementById("adminPopupOverlay");
+
+const adminPopupMessage=document.getElementById("adminPopupMessage");
+
+const adminPopupActions=document.getElementById("adminPopupActions");
+
+
+/* ANNOUNCEMENT POPUP DOM */
+
+const announcementBox=document.getElementById("announcementBox");
+
+const announcementText=document.getElementById("announcementText");
+
+const announcementPopupOverlay=document.getElementById("announcementPopupOverlay");
+
+const announcementPopupMessage=document.getElementById("announcementPopupMessage");
+
+const announcementPopupClose=document.getElementById("announcementPopupClose");
+
+
+/* ADMIN SAYS - MESSAGE */
+
+function showAdminMessage(message){
+
+    adminPopupMessage.textContent=message;
+
+    adminPopupActions.innerHTML="";
+
+    const okButton=document.createElement("button");
+
+    okButton.type="button";
+
+    okButton.className="admin-popup-ok";
+
+    okButton.textContent="OK";
+
+    okButton.addEventListener("click",function(){
+
+        adminPopupOverlay.classList.remove("show");
+
+    });
+
+    adminPopupActions.appendChild(okButton);
+
+    adminPopupOverlay.classList.add("show");
+
+}
+
+
+/* ADMIN SAYS - CONFIRM */
+
+function showAdminConfirm(message,onConfirm){
+
+    adminPopupMessage.textContent=message;
+
+    adminPopupActions.innerHTML="";
+
+    const cancelButton=document.createElement("button");
+
+    cancelButton.type="button";
+
+    cancelButton.className="admin-popup-cancel";
+
+    cancelButton.textContent="Cancel";
+
+    cancelButton.addEventListener("click",function(){
+
+        adminPopupOverlay.classList.remove("show");
+
+    });
+
+    const confirmButton=document.createElement("button");
+
+    confirmButton.type="button";
+
+    confirmButton.className="admin-popup-confirm";
+
+    confirmButton.textContent="Logout";
+
+    confirmButton.addEventListener("click",async function(){
+
+        adminPopupOverlay.classList.remove("show");
+
+        await onConfirm();
+
+    });
+
+    adminPopupActions.appendChild(cancelButton);
+
+    adminPopupActions.appendChild(confirmButton);
+
+    adminPopupOverlay.classList.add("show");
+
+}
+
+
+/* ANNOUNCEMENT POPUP */
+
+function openAnnouncementPopup(){
+
+    const message=announcementText.textContent.trim();
+
+    if(!message)return;
+
+    announcementPopupMessage.textContent=message;
+
+    announcementPopupOverlay.classList.add("show");
+
+}
+
+function closeAnnouncementPopup(){
+
+    announcementPopupOverlay.classList.remove("show");
+
+}
+
+announcementBox.addEventListener("click",openAnnouncementPopup);
+
+announcementBox.addEventListener("keydown",function(event){
+
+    if(event.key==="Enter"||event.key===" "){
+
+        event.preventDefault();
+
+        openAnnouncementPopup();
+
+    }
+
+});
+
+announcementPopupClose.addEventListener("click",closeAnnouncementPopup);
+
+announcementPopupOverlay.addEventListener("click",function(event){
+
+    if(event.target===announcementPopupOverlay){
+
+        closeAnnouncementPopup();
+
+    }
+
+});
+
+
+/*
+   IMPORTANT:
+   පැරණි sessionStorage SESSION CHECK එක ඉවත් කර ඇත.
+   Firebase Auth State එකෙන් Login එක පරීක්ෂා කරයි.
+*/
+
+
+/* DATE VALUE */
+
+function getDateValue(value){
+
+    if(!value)return null;
+
+    if(typeof value.toDate==="function")return value.toDate();
+
+    if(value instanceof Date)return value;
+
+    if(typeof value.seconds==="number")return new Date(value.seconds*1000);
+
+    const date=new Date(value);
+
+    if(isNaN(date.getTime()))return null;
+
+    return date;
+
+}
+
+
+/* STUDENT ACCESS */
+
+function hasStudentAccess(userData){
+
+    const now=new Date();
+
+    if(userData.subscriptionActive===true){
+
+        const until=getDateValue(userData.subscriptionUntil);
+
+        if(until&&until.getTime()>now.getTime())return true;
+
+    }
+
+    if(userData.trialActive===true){
+
+        const until=getDateValue(userData.trialUntil);
+
+        if(until&&until.getTime()>now.getTime())return true;
+
+    }
+
+    if(userData.adminFreeAccess===true){
+
+        const until=getDateValue(userData.adminFreeAccessUntil);
+
+        if(until&&until.getTime()>now.getTime())return true;
+
+    }
+
+    return false;
+
+}
+
+
+/* PROFILE PHOTO DISPLAY */
+
+function displayProfilePhoto(url){
+
+    if(url){
+
+        profilePhotoImage.src=url;
+
+        profilePhotoImage.style.display="block";
+
+        profilePhotoPlaceholder.style.display="none";
+
+        profileButton.innerHTML="";
+
+        const headerImage=document.createElement("img");
+
+        headerImage.src=url;
+
+        headerImage.alt="Profile";
+
+        profileButton.appendChild(headerImage);
+
+    }else{
+
+        profilePhotoImage.removeAttribute("src");
+
+        profilePhotoImage.style.display="none";
+
+        profilePhotoPlaceholder.style.display="block";
+
+        profileButton.textContent="👤";
+
+    }
+
+}
+
+
+/* PROFILE DATA */
+
+function loadProfileData(data){
+
+    document.getElementById("profileName").value=data.name||"";
+
+    document.getElementById("profileStream").value=data.alStream||data.stream||"";
+
+    document.getElementById("profileSchool").value=data.school||"";
+
+    document.getElementById("profileCity").value=data.nearestCity||"";
+
+    document.getElementById("profileYear").value=data.alYear||"";
+
+    document.getElementById("profilePhone").value=data.phoneNumber||"";
+
+    displayProfilePhoto(data.profilePhotoUrl||"");
+
+}
+
+
+/* AUTH STATE */
+
+onAuthStateChanged(auth,async function(user){
+
+    if(!user){
+
+        currentUser=null;
+
+        currentUserData=null;
+
+        authReady=false;
+
+        sessionStorage.removeItem("mcqLoginSession");
+
+        window.location.replace(LOGIN_URL);
+
+        return;
+
+    }
+
+    currentUser=user;
+
+    try{
+
+        const userRef=doc(db,"users",user.uid);
+
+        const userSnap=await getDoc(userRef);
+
+        if(!userSnap.exists()){
+
+            await signOut(auth);
+
+            sessionStorage.removeItem("mcqLoginSession");
+
+            window.location.replace(LOGIN_URL);
+
+            return;
+
+        }
+
+        const data=userSnap.data();
+
+        if(data.role==="admin"){
+
+            await signOut(auth);
+
+            sessionStorage.removeItem("mcqLoginSession");
+
+            window.location.replace(LOGIN_URL);
+
+            return;
+
+        }
+
+        currentUserData=data;
+
+        authReady=true;
+
+        sessionStorage.setItem("mcqLoginSession","student");
+
+        let name=String(data.name||"Student").trim();
+
+        const firstName=name.split(/\s+/)[0];
+
+        loginText.textContent="🟢 "+firstName;
+
+        loginDot.style.background="#22c55e";
+
+        loadProfileData(data);
+
+        loadAnnouncement();
+
+    }
+
+    catch(error){
+
+        console.error("Auth error:",error);
+
+        loginText.textContent="Student";
+
+        authReady=false;
+
+        showAdminMessage(
+            "Account information ලබාගැනීමට නොහැකි විය. Internet connection එක පරීක්ෂා කරන්න."
+        );
+
+    }
+
+});
+
+
+/* PROFILE OPEN */
+
+profileButton.addEventListener("click",function(){
+
+    if(!authReady){
+
+        showAdminMessage("⏳ Account එක verify කරමින් පවතී. ටිකක් රැඳී සිටින්න.");
+
+        return;
+
+    }
+
+    document.getElementById("profileMessage").textContent="";
+
+    profileOverlay.classList.add("show");
+
+});
+
+
+/* PROFILE CLOSE */
+
+closeProfileButton.addEventListener("click",function(){
+
+    disableProfileEdit();
+
+    profileOverlay.classList.remove("show");
+
+});
+
+
+profileOverlay.addEventListener("click",function(event){
+
+    if(event.target===profileOverlay){
+
+        disableProfileEdit();
+
+        profileOverlay.classList.remove("show");
+
+    }
+
+});
+
+
+/* PROFILE PHOTO BUTTON */
+
+changeProfilePhotoButton.addEventListener("click",function(){
+
+    if(!authReady||!currentUser){
+
+        showAdminMessage("Account එක verify වන තුරු රැඳී සිටින්න.");
+
+        return;
+
+    }
+
+    if(photoUploading)return;
+
+    profilePhotoInput.click();
+
+});
+
+
+/* IMAGE COMPRESS */
+
+function canvasToBlob(canvas,quality){
+
+    return new Promise(function(resolve,reject){
+
+        canvas.toBlob(function(blob){
+
+            if(blob){
+
+                resolve(blob);
+
+            }else{
+
+                reject(new Error("Photo Compress කිරීමට නොහැකි විය."));
+
+            }
+
+        },"image/jpeg",quality);
+
+    });
+
+}
+
+
+async function compressProfilePhoto(file){
+
+    const imageURL=URL.createObjectURL(file);
+
+    try{
+
+        const image=new Image();
+
+        image.src=imageURL;
+
+        await new Promise(function(resolve,reject){
+
+            image.onload=resolve;
+
+            image.onerror=function(){
+
+                reject(new Error("Photo එක කියවීමට නොහැක. වෙනත් Photo එකක් තෝරන්න."));
+
+            };
+
+        });
+
+        const canvas=document.createElement("canvas");
+
+        let width=image.naturalWidth;
+
+        let height=image.naturalHeight;
+
+        const maxDimension=1400;
+
+        if(width>maxDimension||height>maxDimension){
+
+            const ratio=Math.min(maxDimension/width,maxDimension/height);
+
+            width=Math.round(width*ratio);
+
+            height=Math.round(height*ratio);
+
+        }
+
+        canvas.width=width;
+
+        canvas.height=height;
+
+        const context=canvas.getContext("2d");
+
+        if(!context){
+
+            throw new Error("Photo Compress පහසුකම ලබාගත නොහැක.");
+
+        }
+
+        context.fillStyle="#ffffff";
+
+        context.fillRect(0,0,width,height);
+
+        context.drawImage(image,0,0,width,height);
+
+        let quality=0.88;
+
+        let blob=await canvasToBlob(canvas,quality);
+
+        while(blob.size>PROFILE_TARGET_SIZE&&quality>0.35){
+
+            quality-=0.10;
+
+            blob=await canvasToBlob(canvas,quality);
+
+        }
+
+        let attempts=0;
+
+        while(blob.size>PROFILE_TARGET_SIZE&&attempts<6){
+
+            width=Math.round(width*0.85);
+
+            height=Math.round(height*0.85);
+
+            canvas.width=width;
+
+            canvas.height=height;
+
+            context.fillStyle="#ffffff";
+
+            context.fillRect(0,0,width,height);
+
+            context.drawImage(image,0,0,width,height);
+
+            quality=0.75;
+
+            blob=await canvasToBlob(canvas,quality);
+
+            attempts++;
+
+        }
+
+        if(blob.size>PROFILE_TARGET_SIZE){
+
+            throw new Error("Photo එක 800 KB ට අඩු කිරීමට නොහැකි විය. කුඩා Photo එකක් තෝරන්න.");
+
+        }
+
+        return blob;
+
+    }
+
+    finally{
+
+        URL.revokeObjectURL(imageURL);
+
+    }
+
+}
+
+
+/* PROFILE PHOTO UPLOAD */
+
+profilePhotoInput.addEventListener("change",async function(){
+
+    const file=profilePhotoInput.files[0];
+
+    if(!file)return;
+
+    profilePhotoInput.value="";
+
+    if(!file.type.startsWith("image/")){
+
+        showAdminMessage("කරුණාකර Image Photo එකක් තෝරන්න.");
+
+        return;
+
+    }
+
+    if(file.size>PROFILE_MAX_ORIGINAL_SIZE){
+
+        showAdminMessage("Photo එක 1 MB ට වඩා වැඩියි.\n\n1 MB හෝ ඊට අඩු Photo එකක් තෝරන්න.");
+
+        return;
+
+    }
+
+    if(!currentUser||!authReady){
+
+        showAdminMessage("Student Account එක verify කර නැත.");
+
+        return;
+
+    }
+
+    photoUploading=true;
+
+    changeProfilePhotoButton.disabled=true;
+
+    changeProfilePhotoButton.textContent="⏳ Compress කරමින්...";
+
+    document.getElementById("profileMessage").textContent="Photo එක සකස් කරමින් පවතී...";
+
+    try{
+
+        /* COMPRESS */
+
+        const compressedBlob=await compressProfilePhoto(file);
+
+        document.getElementById("profileMessage").textContent=
+
+            "Photo Size: "+Math.round(compressedBlob.size/1024)+" KB\nUpload කරමින් පවතී...";
+
+        /* CLOUDINARY UPLOAD */
+
+        const formData=new FormData();
+
+        formData.append("file",compressedBlob,"profile.jpg");
+
+        formData.append("upload_preset",PROFILE_UPLOAD_PRESET);
+
+        formData.append("folder",PROFILE_FOLDER);
+
+        formData.append("public_id","student_"+currentUser.uid);
+
+        const uploadResponse=await fetch(
+
+            "https://api.cloudinary.com/v1_1/"+PROFILE_CLOUD_NAME+"/image/upload",
+
+            {
+
+                method:"POST",
+
+                body:formData
+
+            }
+
+        );
+
+        const uploadData=await uploadResponse.json();
+
+        if(!uploadResponse.ok){
+
+            console.error("Cloudinary error:",uploadData);
+
+            throw new Error(
+
+                uploadData.error?.message||"Cloudinary Upload අසාර්ථක විය."
+
+            );
+
+        }
+
+        const photoURL=uploadData.secure_url;
+
+        if(!photoURL){
+
+            throw new Error("Cloudinary Photo URL එක ලබාගැනීමට නොහැකි විය.");
+
+        }
+
+        /* SAVE FIRESTORE */
+
+        await Promise.all([
+
+            setDoc(
+
+                doc(db,"users",currentUser.uid),
+
+                {
+
+                    profilePhotoUrl:photoURL,
+
+                    profilePhotoUpdatedAt:serverTimestamp()
+
+                },
+
+                {merge:true}
+
+            ),
+
+            setDoc(
+
+                doc(db,"publicProfiles",currentUser.uid),
+
+                {
+
+                    name:currentUserData?.name||"Student",
+
+                    profilePhotoUrl:photoURL,
+
+                    updatedAt:serverTimestamp()
+
+                },
+
+                {merge:true}
+
+            )
+
+        ]);
+
+        /* UPDATE LOCAL DATA */
+
+        currentUserData={
+
+            ...currentUserData,
+
+            profilePhotoUrl:photoURL
+
+        };
+
+        /* DISPLAY PHOTO */
+
+        displayProfilePhoto(photoURL);
+
+        document.getElementById("profileMessage").textContent=
+
+            "✅ Profile Photo එක සාර්ථකව Save කළා.\nPhoto Size: "+
+
+            Math.round(compressedBlob.size/1024)+" KB";
+
+        changeProfilePhotoButton.textContent="📷 Change Profile Photo";
+
+    }
+
+    catch(error){
+
+        console.error("Profile photo upload error:",error);
+
+        document.getElementById("profileMessage").textContent="";
+
+        showAdminMessage("❌ Profile Photo Upload Error:\n\n"+error.message);
+
+    }
+
+    finally{
+
+        photoUploading=false;
+
+        changeProfilePhotoButton.disabled=false;
+
+        changeProfilePhotoButton.textContent="📷 Change Profile Photo";
+
+    }
+
+});
+
+
+/* DELETE PROFILE PHOTO */
+
+deleteProfilePhotoButton.addEventListener("click",async function(){
+
+    if(!currentUser||!authReady){
+
+        showAdminMessage("Student Account එක verify කර නැත.");
+
+        return;
+
+    }
+
+    if(photoUploading)return;
+
+    if(!currentUserData?.profilePhotoUrl){
+
+        document.getElementById("profileMessage").textContent="Profile Photo එකක් දැනට නැත.";
+
+        return;
+
+    }
+
+    if(!showAdminConfirm("Profile Photo එක delete කරන්න ද?");)return;
+
+    deleteProfilePhotoButton.disabled=true;
+
+    deleteProfilePhotoButton.textContent="⏳ Deleting...";
+
+    try{
+
+        await Promise.all([
+
+            setDoc(
+
+                doc(db,"users",currentUser.uid),
+
+                {
+
+                    profilePhotoUrl:"",
+
+                    profilePhotoUpdatedAt:serverTimestamp()
+
+                },
+
+                {merge:true}
+
+            ),
+
+            setDoc(
+
+                doc(db,"publicProfiles",currentUser.uid),
+
+                {
+
+                    name:currentUserData?.name||"Student",
+
+                    profilePhotoUrl:"",
+
+                    updatedAt:serverTimestamp()
+
+                },
+
+                {merge:true}
+
+            )
+
+        ]);
+
+        currentUserData={
+
+            ...currentUserData,
+
+            profilePhotoUrl:""
+
+        };
+
+        displayProfilePhoto("");
+
+        document.getElementById("profileMessage").textContent="✅ Profile Photo එක Delete කළා.";
+
+    }
+
+    catch(error){
+
+        console.error("Profile photo delete error:",error);
+
+        showAdminMessage("❌ Profile Photo Delete Error:\\n\\n"+error.message);
+
+    }
+
+    finally{
+
+        deleteProfilePhotoButton.disabled=false;
+
+        deleteProfilePhotoButton.textContent="🗑️ Delete Profile Photo";
+
+    }
+
+});
+
+
+/* ENABLE PROFILE EDIT */
+
+editProfileButton.addEventListener("click",function(){
+
+    document.getElementById("profileName").disabled=false;
+
+    document.getElementById("profileStream").disabled=false;
+
+    document.getElementById("profileSchool").disabled=false;
+
+    document.getElementById("profileCity").disabled=false;
+
+    document.getElementById("profileYear").disabled=false;
+
+    editProfileButton.classList.add("hidden");
+
+    saveProfileButton.classList.remove("hidden");
+
+    document.getElementById("profileMessage").textContent="තොරතුරු වෙනස් කර Save කරන්න.";
+
+});
+
+
+/* DISABLE PROFILE EDIT */
+
+function disableProfileEdit(){
+
+    document.getElementById("profileName").disabled=true;
+
+    document.getElementById("profileStream").disabled=true;
+
+    document.getElementById("profileSchool").disabled=true;
+
+    document.getElementById("profileCity").disabled=true;
+
+    document.getElementById("profileYear").disabled=true;
+
+    editProfileButton.classList.remove("hidden");
+
+    saveProfileButton.classList.add("hidden");
+
+}
+
+
+/* SAVE PROFILE */
+
+saveProfileButton.addEventListener("click",async function(){
+
+    if(!currentUser)return;
+
+    saveProfileButton.disabled=true;
+
+    saveProfileButton.textContent="Saving...";
+
+    try{
+
+        const name=document.getElementById("profileName").value.trim();
+
+        const stream=document.getElementById("profileStream").value;
+
+        const school=document.getElementById("profileSchool").value.trim();
+
+        const city=document.getElementById("profileCity").value.trim();
+
+        const alYear=document.getElementById("profileYear").value;
+
+        const profilePhotoUrl=currentUserData?.profilePhotoUrl||"";
+
+        if(!name||!stream||!school||!city||!alYear){
+
+            throw new Error("කරුණාකර සියලු Profile තොරතුරු පුරවන්න.");
+
+        }
+
+        await setDoc(
+
+            doc(db,"users",currentUser.uid),
+
+            {
+
+                name:name,
+
+                alStream:stream,
+
+                school:school,
+
+                nearestCity:city,
+
+                alYear:alYear,
+
+                updatedAt:serverTimestamp()
+
+            },
+
+            {merge:true}
+
+        );
+
+        await setDoc(
+
+            doc(db,"publicProfiles",currentUser.uid),
+
+            {
+
+                name:name,
+
+                profilePhotoUrl:profilePhotoUrl,
+
+                updatedAt:serverTimestamp()
+
+            },
+
+            {merge:true}
+
+        );
+
+        currentUserData={
+
+            ...currentUserData,
+
+            name:name,
+
+            alStream:stream,
+
+            school:school,
+
+            nearestCity:city,
+
+            alYear:alYear,
+
+            profilePhotoUrl:profilePhotoUrl
+
+        };
+
+        const firstName=name.split(/\s+/)[0];
+
+        loginText.textContent="🟢 "+firstName;
+
+        document.getElementById("profileMessage").textContent="✅ Profile එක සාර්ථකව Save කළා.";
+
+        disableProfileEdit();
+
+    }
+
+    catch(error){
+
+        console.error("Profile save error:",error);
+
+        showAdminMessage("❌ "+error.message);
+
+    }
+
+    saveProfileButton.disabled=false;
+
+    saveProfileButton.textContent="💾 Save";
+
+});
+
+
+/* LOGOUT */
+
+logoutButton.addEventListener("click",function(){
+
+    showAdminConfirm("Logout වෙන්නද?",performLogout);
+
+});
+
+
+async function performLogout(){
+
+    try{
+
+        await signOut(auth);
+
+        sessionStorage.removeItem("mcqLoginSession");
+
+        localStorage.removeItem("mcqWinnerAccountUid");
+
+        window.location.replace(LOGIN_URL);
+
+    }
+
+    catch(error){
+
+        showAdminMessage("Logout Error: "+error.message);
+
+    }
+
+}
+
+
+/* OPEN SUBJECT */
+
+window.openSubject=async function(subject){
+
+    if(!authReady){
+
+        showAdminMessage("⏳ Account එක verify කරමින් පවතී. ටිකක් රැඳී සිටින්න.");
+
+        return;
+
+    }
+
+    const user=auth.currentUser;
+
+    if(!user){
+
+        sessionStorage.removeItem("mcqLoginSession");
+
+        window.location.replace(LOGIN_URL);
+
+        return;
+
+    }
+
+    try{
+
+        const userSnap=await getDoc(doc(db,"users",user.uid));
+
+        if(!userSnap.exists()){
+
+            await signOut(auth);
+
+            sessionStorage.removeItem("mcqLoginSession");
+
+            window.location.replace(LOGIN_URL);
+
+            return;
+
+        }
+
+        const data=userSnap.data();
+
+        if(data.role==="admin"){
+
+            await signOut(auth);
+
+            sessionStorage.removeItem("mcqLoginSession");
+
+            window.location.replace(LOGIN_URL);
+
+            return;
+
+        }
+
+        currentUserData=data;
+
+        const access=hasStudentAccess(data);
+
+        if(!access){
+
+            window.location.href="subscription.html?subject="+encodeURIComponent(subject);
+
+            return;
+
+        }
+
+        window.location.href="mcq.html?subject="+encodeURIComponent(subject);
+
+    }
+
+    catch(error){
+
+        console.error("Subject access error:",error);
+
+        showAdminMessage("⚠️ Account information ලබාගැනීමට නොහැකි විය.\n\nInternet connection එක පරීක්ෂා කර නැවත උත්සාහ කරන්න.");
+
+    }
+
+};
+
+
+/* REVIEW NAVIGATION */
+
+window.openReview=function(event,subject){
+
+    if(event){
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+    }
+
+    if(!authReady){
+
+        showAdminMessage("⏳ Account එක verify කරමින් පවතී. ටිකක් රැඳී සිටින්න.");
+
+        return;
+
+    }
+
+    const user=auth.currentUser;
+
+    if(!user){
+
+        sessionStorage.removeItem("mcqLoginSession");
+
+        window.location.replace(LOGIN_URL);
+
+        return;
+
+    }
+
+    window.location.href="./review.html?subject="+encodeURIComponent(subject);
+
+};
+
+
+/* ANNOUNCEMENT */
+
+async function loadAnnouncement(){
+
+    try{
+
+        const announcementRef=doc(db,"announcements","main");
+
+        const snapshot=await getDoc(announcementRef);
+
+        if(!snapshot.exists())return;
+
+        const data=snapshot.data();
+
+        if(data.active!==true||!data.message)return;
+
+        announcementText.textContent=data.message;
+
+        announcementBox.style.display="flex";
+
+    }
+
+    catch(error){
+
+        console.error("Announcement error:",error);
+
+    }
+
+}
+
+
+/* SERVICE WORKER */
+
+if("serviceWorker" in navigator){
+
+    window.addEventListener("load",function(){
+
+        navigator.serviceWorker.register("./pwabuilder-sw.js")
+
+            .then(function(){
+
+                console.log("MCQ Winner Service Worker registered");
+
+            })
+
+            .catch(function(error){
+
+                console.log("Service Worker registration failed:",error);
+
+            });
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
