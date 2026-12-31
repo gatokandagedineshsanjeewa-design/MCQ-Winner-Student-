@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MCQ Winner - Review</title>
+<meta name="theme-color" content="#071c57">
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+margin:0;min-height:100vh;font-family:Arial,sans-serif;
+background:radial-gradient(circle at 5% 10%,#d5efff 0%,transparent 35%),
+linear-gradient(145deg,#eaf6ff,#f6f8ff 55%,#fff8e9);
+color:#102e70
+}
+.header{
+background:linear-gradient(125deg,#050d42,#0757d9 55%,#061044);
+color:white;padding:20px 15px;text-align:center;
+border-radius:0 0 25px 25px;box-shadow:0 6px 18px #00245b33;
+position:relative
+}
+.back-button{
+position:absolute;left:12px;top:15px;border:0;border-radius:12px;
+background:white;color:#123c91;font-weight:bold;font-size:14px;
+padding:10px 13px;cursor:pointer
+}
+.header h1{margin:8px 0 5px;font-size:27px;font-weight:900}
+.header p{margin:0;color:#ffed35;font-weight:bold;font-size:14px}
+.container{width:100%;max-width:750px;margin:auto;padding:15px 12px 35px}
+.subject-heading{
+text-align:center;background:white;border:2px solid #b8d9ff;
+border-radius:17px;padding:13px;margin-bottom:13px;
+box-shadow:0 4px 12px #123c9118
+}
+.subject-heading h2{margin:0;color:#123c91;font-size:22px}
+.subject-heading p{margin:5px 0 0;color:#64748b;font-size:13px}
+.attempt-box{
+background:white;border:2px solid #d2e5ff;border-radius:16px;
+padding:13px;margin-bottom:15px;box-shadow:0 4px 12px #123c9115
+}
+.attempt-box label{display:block;font-weight:bold;margin-bottom:8px;color:#123c91;font-size:14px}
+.attempt-select{
+width:100%;padding:12px;border:1px solid #b9cce8;border-radius:10px;
+background:#f8fbff;color:#123c91;font-size:14px;font-weight:bold;outline:none
+}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:15px}
+.summary-card{
+background:white;border:2px solid #d6e7ff;border-radius:14px;
+padding:12px 5px;text-align:center;box-shadow:0 3px 9px #123c9112
+}
+.summary-card strong{display:block;font-size:21px;color:#123c91;margin-bottom:4px}
+.summary-card span{font-size:11px;color:#64748b;font-weight:bold}
+.question-card{
+background:white;border:2px solid #d6e7ff;border-radius:18px;
+padding:15px;margin-bottom:14px;box-shadow:0 5px 14px #123c9115
+}
+.question-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.question-number{background:#1250db;color:white;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:bold}
+.result-status{font-size:12px;font-weight:bold;border-radius:20px;padding:7px 10px}
+.status-correct{background:#dcfce7;color:#15803d}
+.status-wrong{background:#fee2e2;color:#dc2626}
+.status-unanswered{background:#f1f5f9;color:#475569}
+.question-text{font-size:16px;line-height:1.7;font-weight:bold;color:#102e70;white-space:pre-wrap;overflow-wrap:anywhere}
+.question-image{width:100%;max-width:100%;max-height:350px;object-fit:contain;display:block;margin:12px auto;border-radius:10px;border:1px solid #dbeafe;background:#f8fafc}
+.options-list{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+.option{
+display:flex;align-items:flex-start;gap:9px;padding:11px;
+border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;
+color:#334155;font-size:14px;line-height:1.5;overflow-wrap:anywhere
+}
+.option-letter{
+width:25px;height:25px;min-width:25px;display:flex;
+align-items:center;justify-content:center;border-radius:50%;
+background:#e2e8f0;color:#334155;font-weight:bold;font-size:12px
+}
+.option-content{flex:1;min-width:0}
+.option-text{white-space:pre-wrap}
+.option-image{display:block;width:100%;max-width:100%;max-height:220px;object-fit:contain;margin-top:8px;border-radius:8px;background:white;border:1px solid #e2e8f0}
+.option.correct{background:#dcfce7;border-color:#22c55e;color:#166534}
+.option.correct .option-letter{background:#16a34a;color:white}
+.option.selected-wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.option.selected-wrong .option-letter{background:#dc2626;color:white}
+.option-label{display:block;font-size:11px;font-weight:900;margin-top:5px}
+.answer-info{margin-top:13px;padding:12px;background:#f1f5f9;border-radius:11px;font-size:13px;line-height:1.7;font-weight:bold}
+.answer-info .correct-text{color:#15803d}
+.answer-info .wrong-text{color:#dc2626}
+.message-box{
+text-align:center;background:white;border:2px solid #d6e7ff;
+border-radius:18px;padding:28px 15px;color:#475569;line-height:1.7;
+box-shadow:0 4px 12px #123c9115;white-space:pre-wrap
+}
+.message-icon{font-size:42px;margin-bottom:10px}
+.loading{text-align:center;padding:35px 10px;font-weight:bold;color:#123c91}
+.error{color:#dc2626}
+.footer{text-align:center;color:#64748b;font-size:11px;padding:15px 5px}
+.hidden{display:none!important}
+@media(max-width:360px){
+.header h1{font-size:23px}
+.back-button{font-size:12px;padding:8px 10px}
+.question-card{padding:11px}
+.question-text{font-size:14px}
+.summary-card strong{font-size:18px}
+.summary-card span{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<button class="back-button" id="backButton" type="button">‹ Back</button>
+<h1>MCQ WINNER</h1>
+<p>📖 MCQ REVIEW</p>
+</div>
+
+<div class="container">
+
+<div class="subject-heading">
+<h2 id="subjectTitle">Review</h2>
+<p>ඔබ කළ MCQ ප්‍රශ්න සහ නිවැරදි පිළිතුරු</p>
+</div>
+
+<div id="loadingBox" class="loading">⏳ Review ප්‍රශ්න ලබාගනිමින් පවතී...</div>
+
+<div id="mainContent" class="hidden">
+
+<div class="attempt-box" id="attemptBox">
+<label for="attemptSelect">ඔබ කළ MCQ වාරය තෝරන්න</label>
+<select id="attemptSelect" class="attempt-select"></select>
+</div>
+
+<div class="summary">
+<div class="summary-card"><strong id="scoreValue">0</strong><span>Score</span></div>
+<div class="summary-card"><strong id="correctValue">0</strong><span>Correct</span></div>
+<div class="summary-card"><strong id="wrongValue">0</strong><span>Wrong</span></div>
+</div>
+
+<div id="questionsContainer"></div>
+</div>
+
+<div id="messageBox" class="message-box hidden"></div>
+</div>
+
+<div class="footer">MCQ Winner © 2026 | Keep Learning... Keep Winning ⭐</div>
+
+<script type="module">
+
+/* FIREBASE IMPORTS */
+
+import {
+initializeApp,
+getApps
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+query,
+where,
+getDocs,
+doc,
+getDoc
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* FIREBASE CONFIG - SAME AS INDEX */
+
+const firebaseConfig={
+
+apiKey:"AIzaSyAMkaGYmBuoFama5MW5AhoX9q6cly_-nbg",
+authDomain:"mcq-winner.firebaseapp.com",
+projectId:"mcq-winner",
+storageBucket:"mcq-winner.firebasestorage.app",
+messagingSenderId:"1022060912943",
+appId:"1:1022060912943:web:f6e58414867e32f685c1da",
+measurementId:"G-MBH3NZ728H"
+
+};
+
+
+/* FIREBASE INITIALIZATION */
+
+const app=getApps().length
+?getApps()[0]
+:initializeApp(firebaseConfig);
+
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+
+/* PAGE ELEMENTS */
+
+const params=new URLSearchParams(location.search);
+
+const subject=params.get("subject");
+
+const allowedSubjects=["Chemistry","Physics"];
+
+const loadingBox=document.getElementById("loadingBox");
+
+const mainContent=document.getElementById("mainContent");
+
+const messageBox=document.getElementById("messageBox");
+
+const subjectTitle=document.getElementById("subjectTitle");
+
+const attemptSelect=document.getElementById("attemptSelect");
+
+const questionsContainer=document.getElementById("questionsContainer");
+
+const scoreValue=document.getElementById("scoreValue");
+
+const correctValue=document.getElementById("correctValue");
+
+const wrongValue=document.getElementById("wrongValue");
+
+let allAttempts=[];
+
+let reviewStarted=false;
+
+
+/* SUBJECT */
+
+subjectTitle.textContent=(subject||"")+" Review";
+
+
+/* BACK BUTTON */
+
+document.getElementById("backButton").addEventListener("click",()=>{
+
+location.href="./index.html";
+
+});
+
+
+/* MESSAGE */
+
+function showMessage(message,isError=false){
+
+loadingBox.classList.add("hidden");
+
+mainContent.classList.add("hidden");
+
+messageBox.classList.remove("hidden");
+
+messageBox.replaceChildren();
+
+const icon=document.createElement("div");
+
+icon.className="message-icon";
+
+icon.textContent=isError?"⚠️":"📭";
+
+const text=document.createElement("div");
+
+text.textContent=message;
+
+if(isError){
+
+text.classList.add("error");
+
+}
+
+messageBox.append(icon,text);
+
+}
+
+
+/* CHECK SUBJECT */
+
+if(!allowedSubjects.includes(subject)){
+
+showMessage("වැරදි Subject link එකකි.",true);
+
+throw new Error("Invalid subject");
+
+}
+
+
+/* DATE FUNCTIONS */
+
+function getDateValue(value){
+
+if(!value)return null;
+
+if(typeof value.toDate==="function"){
+
+return value.toDate();
+
+}
+
+if(value instanceof Date){
+
+return value;
+
+}
+
+if(typeof value.seconds==="number"){
+
+return new Date(value.seconds*1000);
+
+}
+
+const date=new Date(value);
+
+return isNaN(date.getTime())?null:date;
+
+}
+
+
+function formatDate(value){
+
+const date=getDateValue(value);
+
+if(!date)return "Date unavailable";
+
+return date.toLocaleString("en-GB",{
+
+year:"numeric",
+month:"short",
+day:"2-digit",
+hour:"2-digit",
+minute:"2-digit"
+
+});
+
+}
+
+
+/* OPTION DATA */
+
+function getOptionData(option){
+
+if(option===null||option===undefined){
+
+return {text:"",image:""};
+
+}
+
+if(typeof option==="string"||typeof option==="number"){
+
+return {
+
+text:String(option),
+
+image:""
+
+};
+
+}
+
+if(typeof option==="object"){
+
+return {
+
+text:String(option.text??option.value??""),
+
+image:String(
+option.image??
+option.imageUrl??
+option.photoUrl??
+""
+)
+
+};
+
+}
+
+return {
+
+text:String(option),
+
+image:""
+
+};
+
+}
+
+
+/* IMAGE */
+
+function createImage(url,className,alt){
+
+if(!url)return null;
+
+const image=document.createElement("img");
+
+image.className=className;
+
+image.alt=alt||"Question image";
+
+image.loading="lazy";
+
+image.src=url;
+
+image.onerror=()=>{
+
+image.style.display="none";
+
+};
+
+return image;
+
+}
+
+
+/* ANSWER INDEX */
+
+function getAnswerIndex(value){
+
+if(value===null||value===undefined||value===""){
+
+return null;
+
+}
+
+if(typeof value==="number"&&Number.isInteger(value)){
+
+return value>=0&&value<=4?value:null;
+
+}
+
+if(typeof value==="string"){
+
+const trimmed=value.trim();
+
+if(/^\d+$/.test(trimmed)){
+
+const number=Number(trimmed);
+
+return number>=0&&number<=4?number:null;
+
+}
+
+const index=["A","B","C","D","E"].indexOf(
+
+trimmed.toUpperCase()
+
+);
+
+if(index!==-1)return index;
+
+}
+
+return null;
+
+}
+
+
+/* RENDER ATTEMPT */
+
+function renderAttempt(attempt){
+
+questionsContainer.innerHTML="";
+
+const questions=Array.isArray(attempt.reviewQuestions)
+?attempt.reviewQuestions
+:[];
+
+let correctCount=0;
+
+let wrongCount=0;
+
+
+questions.forEach((question,index)=>{
+
+const options=Array.isArray(question.options)
+?question.options
+:[];
+
+const selected=getAnswerIndex(question.selectedAnswer);
+
+const correct=getAnswerIndex(question.correctAnswer);
+
+const isAnswered=selected!==null;
+
+const isCorrect=
+isAnswered&&
+correct!==null&&
+selected===correct;
+
+if(isCorrect){
+
+correctCount++;
+
+}else if(isAnswered){
+
+wrongCount++;
+
+}
+
+
+/* QUESTION CARD */
+
+const card=document.createElement("div");
+
+card.className="question-card";
+
+
+/* TOP */
+
+const top=document.createElement("div");
+
+top.className="question-top";
+
+const number=document.createElement("div");
+
+number.className="question-number";
+
+number.textContent="Question "+(index+1);
+
+const status=document.createElement("div");
+
+status.className="result-status";
+
+if(!isAnswered){
+
+status.classList.add("status-unanswered");
+
+status.textContent="Not Answered";
+
+}else if(isCorrect){
+
+status.classList.add("status-correct");
+
+status.textContent="✓ Correct";
+
+}else{
+
+status.classList.add("status-wrong");
+
+status.textContent="✕ Wrong";
+
+}
+
+top.append(number,status);
+
+card.appendChild(top);
+
+
+/* QUESTION TEXT */
+
+const questionText=document.createElement("div");
+
+questionText.className="question-text";
+
+questionText.textContent=
+question.question||"Question text unavailable";
+
+card.appendChild(questionText);
+
+
+/* QUESTION IMAGE */
+
+const questionImage=createImage(
+
+question.questionImage||"",
+
+"question-image",
+
+"Question image"
+
+);
+
+if(questionImage){
+
+card.appendChild(questionImage);
+
+}
+
+
+/* OPTIONS */
+
+const optionsList=document.createElement("div");
+
+optionsList.className="options-list";
+
+
+options.forEach((option,optionIndex)=>{
+
+const optionData=getOptionData(option);
+
+const optionElement=document.createElement("div");
+
+optionElement.className="option";
+
+if(correct!==null&&optionIndex===correct){
+
+optionElement.classList.add("correct");
+
+}
+
+if(
+selected!==null&&
+optionIndex===selected&&
+selected!==correct
+){
+
+optionElement.classList.add("selected-wrong");
+
+}
+
+
+/* LETTER */
+
+const letter=document.createElement("div");
+
+letter.className="option-letter";
+
+letter.textContent=String.fromCharCode(65+optionIndex);
+
+
+/* CONTENT */
+
+const content=document.createElement("div");
+
+content.className="option-content";
+
+if(optionData.text){
+
+const text=document.createElement("div");
+
+text.className="option-text";
+
+text.textContent=optionData.text;
+
+content.appendChild(text);
+
+}
+
+
+/* OPTION IMAGE */
+
+if(optionData.image){
+
+const image=createImage(
+
+optionData.image,
+
+"option-image",
+
+"Option "+String.fromCharCode(65+optionIndex)+" image"
+
+);
+
+if(image){
+
+content.appendChild(image);
+
+}
+
+}
+
+
+/* CORRECT LABEL */
+
+if(correct!==null&&optionIndex===correct){
+
+const label=document.createElement("span");
+
+label.className="option-label";
+
+label.textContent="✓ Correct Answer";
+
+content.appendChild(label);
+
+}
+
+
+/* SELECTED LABEL */
+
+if(selected!==null&&optionIndex===selected){
+
+const label=document.createElement("span");
+
+label.className="option-label";
+
+label.textContent=
+selected===correct
+?"✓ Your Answer"
+:"✕ Your Answer";
+
+content.appendChild(label);
+
+}
+
+optionElement.append(letter,content);
+
+optionsList.appendChild(optionElement);
+
+});
+
+card.appendChild(optionsList);
+
+
+/* ANSWER INFORMATION */
+
+const answerInfo=document.createElement("div");
+
+answerInfo.className="answer-info";
+
+const selectedText=selected===null
+
+?"Not Answered"
+
+:options[selected]!==undefined
+
+?String.fromCharCode(65+selected)+" - "+getOptionData(options[selected]).text
+
+:"Answer "+String.fromCharCode(65+selected);
+
+
+const correctText=correct===null
+
+?"Correct answer unavailable"
+
+:options[correct]!==undefined
+
+?String.fromCharCode(65+correct)+" - "+getOptionData(options[correct]).text
+
+:"Answer "+String.fromCharCode(65+correct);
+
+
+const yourAnswer=document.createElement("div");
+
+yourAnswer.textContent="Your Answer: "+selectedText;
+
+if(isAnswered&&!isCorrect){
+
+yourAnswer.classList.add("wrong-text");
+
+}
+
+
+const correctAnswer=document.createElement("div");
+
+correctAnswer.className="correct-text";
+
+correctAnswer.textContent="Correct Answer: "+correctText;
+
+answerInfo.append(yourAnswer,correctAnswer);
+
+card.appendChild(answerInfo);
+
+questionsContainer.appendChild(card);
+
+});
+
+
+/* SUMMARY */
+
+scoreValue.textContent=
+
+attempt.score!==undefined
+
+?attempt.score+" / "+(attempt.total||questions.length)
+
+:correctCount+" / "+questions.length;
+
+correctValue.textContent=correctCount;
+
+wrongValue.textContent=wrongCount;
+
+
+/* EMPTY QUESTIONS */
+
+if(questions.length===0){
+
+showMessage(
+
+"මෙම MCQ වාරයේ Review ප්‍රශ්න දත්ත හමු නොවීය."
+
+);
+
+return;
+
+}
+
+loadingBox.classList.add("hidden");
+
+messageBox.classList.add("hidden");
+
+mainContent.classList.remove("hidden");
+
+}
+
+
+/* ATTEMPT SELECT */
+
+attemptSelect.addEventListener("change",()=>{
+
+const index=Number(attemptSelect.value);
+
+if(Number.isInteger(index)&&allAttempts[index]){
+
+renderAttempt(allAttempts[index]);
+
+}
+
+});
+
+
+/* LOAD REVIEW */
+
+async function loadReview(user){
+
+try{
+
+const resultsQuery=query(
+
+collection(db,"results"),
+
+where("uid","==",user.uid),
+
+where("subject","==",subject)
+
+);
+
+const snapshot=await getDocs(resultsQuery);
+
+allAttempts=[];
+
+
+snapshot.forEach(documentSnapshot=>{
+
+const data=documentSnapshot.data();
+
+if(
+
+data.reviewVersion===1&&
+
+Array.isArray(data.reviewQuestions)
+
+){
+
+allAttempts.push({
+
+id:documentSnapshot.id,
+
+...data
+
+});
+
+}
+
+});
+
+
+/* NO REVIEW DATA */
+
+if(allAttempts.length===0){
+
+showMessage(
+
+"ඔබ තවම "+subject+" MCQ අවසන් කර නැත.\n\nMCQ එකක් අවසන් කළ පසු මෙහි Review බලන්න පුළුවන්."
+
+);
+
+return;
+
+}
+
+
+/* SORT NEWEST FIRST */
+
+allAttempts.sort((a,b)=>{
+
+const dateA=getDateValue(a.submittedAt);
+
+const dateB=getDateValue(b.submittedAt);
+
+return(
+
+(dateB?dateB.getTime():0)-
+
+(dateA?dateA.getTime():0)
+
+);
+
+});
+
+
+/* ATTEMPT DROPDOWN */
+
+attemptSelect.innerHTML="";
+
+allAttempts.forEach((attempt,index)=>{
+
+const option=document.createElement("option");
+
+option.value=String(index);
+
+option.textContent=
+
+formatDate(attempt.submittedAt)+
+
+" | Score: "+(attempt.score??"-")+
+
+"/"+(attempt.total??25);
+
+attemptSelect.appendChild(option);
+
+});
+
+
+document.getElementById("attemptBox").style.display=
+
+allAttempts.length>1?"block":"none";
+
+
+renderAttempt(allAttempts[0]);
+
+
+}catch(error){
+
+console.error("Review loading error:",error);
+
+showMessage(
+
+"Review දත්ත ලබාගැනීමට නොහැකි විය.\n\n"+
+
+"Internet connection එක පරීක්ෂා කරන්න.\n\n"+
+
+error.message,
+
+true
+
+);
+
+}
+
+}
+
+
+/* VERIFY STUDENT ACCOUNT */
+
+async function verifyStudent(user){
+
+try{
+
+const userSnapshot=await getDoc(
+
+doc(db,"users",user.uid)
+
+);
+
+
+if(!userSnapshot.exists()){
+
+showMessage(
+
+"Student account දත්ත හමු නොවීය.",
+
+true
+
+);
+
+return;
+
+}
+
+
+const userData=userSnapshot.data();
+
+
+/* ADMIN BLOCK */
+
+if(userData.role==="admin"){
+
+showMessage(
+
+"Admin account එකෙන් Student Review බැලිය නොහැක.",
+
+true
+
+);
+
+return;
+
+}
+
+
+/* STUDENT ROLE CHECK */
+
+if(userData.role!=="student"){
+
+showMessage(
+
+"මෙම account එක Student account එකක් නොවේ.",
+
+true
+
+);
+
+return;
+
+}
+
+
+/* LOAD REVIEW USING AUTH UID */
+
+await loadReview(user);
+
+
+}catch(error){
+
+console.error("Account verification error:",error);
+
+showMessage(
+
+"Account එක verify කිරීමට නොහැකි විය.\n\n"+
+
+"Internet connection සහ Firestore permissions පරීක්ෂා කරන්න.\n\n"+
+
+error.message,
+
+true
+
+);
+
+}
+
+}
+
+
+/* ==========================================
+   FIXED FIREBASE AUTH SESSION
+
+   Compare with index.html:
+
+   index.html uses:
+   onAuthStateChanged(auth,user)
+
+   review.html now uses the SAME method.
+
+   No unnecessary localStorage UID check.
+   No unnecessary sessionStorage check.
+   Firebase Auth remains the authority.
+========================================== */
+
+onAuthStateChanged(auth,async function(user){
+
+if(reviewStarted)return;
+
+reviewStarted=true;
+
+
+/* NO AUTHENTICATED USER */
+
+if(!user){
+
+showMessage(
+
+"Student Login session එක හමු නොවීය.\n\n"+
+
+"කරුණාකර නැවත Student Login වී Review විවෘත කරන්න.",
+
+true
+
+);
+
+return;
+
+}
+
+
+/* FIREBASE USER FOUND */
+
+/* VERIFY FIRESTORE STUDENT ROLE */
+
+await verifyStudent(user);
+
+});
+
+
+</script>
+
+</body>
+</html>
